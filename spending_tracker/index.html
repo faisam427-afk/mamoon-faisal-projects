@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -6,7 +7,6 @@
   <title>SpendWise — Personal & Family Expense Tracker</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>" />
 
-  <!-- Supabase JS Client SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js"></script>
 
   <style>
@@ -111,6 +111,7 @@
       color: white;
       display: inline-block;
     }
+
     .badge-admin { background-color: var(--admin-badge); }
     .badge-mod { background-color: var(--mod-badge); }
     .badge-user { background-color: var(--user-badge); }
@@ -145,6 +146,7 @@
       width: 100%;
       margin-top: 10px;
     }
+
     .btn-github:hover { background-color: #1a1e22; }
 
     .card {
@@ -166,7 +168,11 @@
     }
 
     .form-group { margin-bottom: 14px; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
 
     label {
       display: block;
@@ -214,6 +220,7 @@
       margin-bottom: 16px;
       display: none;
     }
+
     .alert-error { background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .alert-success { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 
@@ -242,11 +249,10 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .receipt-link:hover { text-decoration: underline; }
 
+    .receipt-link:hover { text-decoration: underline; }
     .hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -273,8 +279,19 @@
 
     .modal-lg { max-width: 640px; }
 
-    .modal-header { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
-    .modal-body { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+    .modal-header {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
 
     .modal-warning-box {
       background-color: var(--warning-bg);
@@ -286,9 +303,12 @@
       margin-bottom: 16px;
     }
 
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
 
-    /* Scrollable Privacy Policy body */
     .privacy-body {
       max-height: 58vh;
       overflow-y: auto;
@@ -318,7 +338,6 @@
     }
 
     .privacy-body li { margin-bottom: 4px; }
-
     .privacy-body strong { color: var(--text); }
 
     .privacy-updated {
@@ -339,7 +358,6 @@
       margin-top: 16px;
     }
 
-    /* Footer (visible on every view) */
     footer {
       text-align: center;
       font-size: 0.8rem;
@@ -363,17 +381,12 @@
 </head>
 <body>
 
-  <!-- Universal Header Navigation with Dark Mode & Role Tabs -->
   <header id="main-header" style="display: none;">
     <div class="container nav">
-      <div class="logo">
-        📊 SpendWise
-      </div>
+      <div class="logo">📊 SpendWise</div>
       <div class="user-controls">
         <span id="nav-user-badge"></span>
         <button class="btn btn-secondary btn-sm" id="btn-theme-toggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
-
-        <!-- Navigation Buttons -->
         <button class="btn btn-secondary btn-sm" id="btn-nav-dashboard">🏠 Dashboard</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-family">👨‍👩‍👧 Family Groups</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-mod" style="display: none;">🛡️ Mod Panel</button>
@@ -445,7 +458,6 @@
         <div class="total-amount" id="total-spending">$0.00</div>
       </div>
 
-      <!-- Expense Post Creator -->
       <div class="card">
         <h2 class="card-title">Log New Expense Post</h2>
         <form id="expense-form">
@@ -496,7 +508,6 @@
         </form>
       </div>
 
-      <!-- Expense Feed Table -->
       <div class="card">
         <h2 class="card-title">
           <span>Expense Feed</span>
@@ -538,7 +549,6 @@
         <p class="hint">Creating a group assigns you as <strong>Group Admin</strong> for that group (does not grant app-wide admin rights).</p>
       </div>
 
-      <!-- PENDING INVITATIONS SECTION -->
       <div class="card" id="invites-card" style="border-left: 4px solid var(--primary);">
         <h2 class="card-title">📩 Pending Invitations</h2>
         <div id="pending-invites-container">Loading invitations...</div>
@@ -581,7 +591,7 @@
       <div class="card">
         <h2 class="card-title">⚙️ Admin Panel — Manage Staff & Users</h2>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-          Admins have complete control to assign app roles (User, Moderator, App Admin) and manage user accounts.
+          Admins can assign User or Moderator roles and manage user accounts. Existing App Admin accounts remain listed.
         </p>
         <div class="table-responsive">
           <table>
@@ -642,7 +652,6 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER (shown on every view) ==================== -->
   <footer>
     <div class="container">
       <p class="footer-agreement">
@@ -655,9 +664,7 @@
     </div>
   </footer>
 
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- 1. "ARE YOU SURE?" CONFIRMATION MODAL -->
+  <!-- CONFIRMATION MODAL -->
   <div id="modal-confirm" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
     <div class="modal">
       <div class="modal-header" id="modal-confirm-title">Are you sure?</div>
@@ -671,7 +678,7 @@
     </div>
   </div>
 
-  <!-- 2. DATA DOWNLOAD RISK WARNING MODAL -->
+  <!-- DATA DOWNLOAD RISK WARNING MODAL -->
   <div id="modal-download-risk" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-download-title">
     <div class="modal">
       <div class="modal-header" id="modal-download-title">📥 Download Personal Data</div>
@@ -689,7 +696,7 @@
     </div>
   </div>
 
-  <!-- 3. PRIVACY POLICY MODAL (full text) -->
+  <!-- PRIVACY POLICY MODAL -->
   <div id="modal-privacy" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
     <div class="modal modal-lg">
       <div class="modal-header" id="modal-privacy-title">SpendWise Privacy Policy</div>
@@ -799,16 +806,19 @@
     </div>
   </div>
 
-  <!-- Load Application logic -->
   <script>
     // Initialize Supabase Client
-    const db = window.supabase.createClient("https://ehrkwohnqbigerhjyfvc.supabase.co", "sb_publishable_xq0f7IVIh9JoA-WVN8bcUg_UwYaiNSt", {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
+    const db = window.supabase.createClient(
+      "https://ehrkwohnqbigerhjyfvc.supabase.co",
+      "sb_publishable_xq0f7IVIh9JoA-WVN8bcUg_UwYaiNSt",
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
       }
-    });
+    );
 
     // State Variables
     let currentUser = null;
@@ -916,7 +926,9 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function hideAlert() { alertBox.style.display = "none"; }
+    function hideAlert() {
+      alertBox.style.display = "none";
+    }
 
     // Clean OAuth URL params after redirect
     function cleanUrlParams() {
@@ -929,14 +941,16 @@
     // Navigation View Routing
     function switchView(viewName) {
       hideAlert();
+
       Object.keys(views).forEach(name => {
         if (views[name]) views[name].classList.remove("active-view");
       });
+
       if (views[viewName]) views[viewName].classList.add("active-view");
       mainHeader.style.display = (viewName === "auth" || viewName === "onboarding") ? "none" : "block";
     }
 
-    // Modal Confirmation Helper ("Are You Sure?" Warning)
+    // Modal Confirmation Helper
     function askConfirmation(title, message, callback) {
       document.getElementById("modal-confirm-title").textContent = title;
       document.getElementById("modal-confirm-message").textContent = message;
@@ -951,6 +965,7 @@
 
     btnModalConfirmAction.addEventListener("click", async () => {
       modalConfirm.style.display = "none";
+
       if (confirmActionCallback) {
         const cb = confirmActionCallback;
         confirmActionCallback = null;
@@ -958,7 +973,7 @@
       }
     });
 
-    // Privacy Policy Modal Open/Close (link is present in the footer on every view)
+    // Privacy Policy Modal Open/Close
     function openPrivacyModal(e) {
       if (e) e.preventDefault();
       modalPrivacy.style.display = "flex";
@@ -973,7 +988,6 @@
     linkPrivacy2.addEventListener("click", openPrivacyModal);
     btnPrivacyClose.addEventListener("click", closePrivacyModal);
 
-    // Close privacy modal by clicking the dark overlay or pressing Escape
     modalPrivacy.addEventListener("click", (e) => {
       if (e.target === modalPrivacy) closePrivacyModal();
     });
@@ -983,22 +997,36 @@
     });
 
     // Download Modals
-    btnTriggerDownload.addEventListener("click", () => { modalDownloadRisk.style.display = "flex"; });
-    btnDownloadCancel.addEventListener("click", () => { modalDownloadRisk.style.display = "none"; });
+    btnTriggerDownload.addEventListener("click", () => {
+      modalDownloadRisk.style.display = "flex";
+    });
+
+    btnDownloadCancel.addEventListener("click", () => {
+      modalDownloadRisk.style.display = "none";
+    });
 
     btnDownloadAcceptProceed.addEventListener("click", async () => {
       modalDownloadRisk.style.display = "none";
+
       try {
-        const { data, error } = await db.from("expenses").select("*").eq("user_id", currentUser.id);
+        const { data, error } = await db
+          .from("expenses")
+          .select("*")
+          .eq("user_id", currentUser.id);
+
         if (error) throw error;
 
-        const blob = new Blob([JSON.stringify(data || [], null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(data || [], null, 2)], {
+          type: "application/json"
+        });
+
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
         a.download = `spendwise_data_${currentProfile.username}.json`;
         a.click();
         URL.revokeObjectURL(url);
+
         showAlert("Data export downloaded successfully.", "success");
       } catch (err) {
         showAlert("Failed to export data: " + err.message);
@@ -1007,18 +1035,40 @@
 
     // Role Badge Display Helper
     function renderRoleBadge(username, role) {
-      const roleClass = role === 'app_admin' ? 'badge-admin' : role === 'moderator' ? 'badge-mod' : 'badge-user';
-      const roleLabel = role === 'app_admin' ? 'Admin' : role === 'moderator' ? 'Mod' : 'User';
+      const roleClass = role === "app_admin" ? "badge-admin" :
+        role === "moderator" ? "badge-mod" : "badge-user";
+
+      const roleLabel = role === "app_admin" ? "Admin" :
+        role === "moderator" ? "Mod" : "User";
+
       return `@${username} <span class="badge ${roleClass}">${roleLabel}</span>`;
     }
 
     // Navigation Listeners
-    btnNavDashboard.addEventListener("click", () => { switchView("dashboard"); loadExpenses(); });
-    btnNavFamily.addEventListener("click", () => { switchView("family"); loadFamilyView(); });
-    btnNavMod.addEventListener("click", () => { switchView("mod"); loadModPanel(); });
-    btnNavAdmin.addEventListener("click", () => { switchView("admin"); loadAdminPanel(); });
+    btnNavDashboard.addEventListener("click", () => {
+      switchView("dashboard");
+      loadExpenses();
+    });
+
+    btnNavFamily.addEventListener("click", () => {
+      switchView("family");
+      loadFamilyView();
+    });
+
+    btnNavMod.addEventListener("click", () => {
+      switchView("mod");
+      loadModPanel();
+    });
+
+    btnNavAdmin.addEventListener("click", () => {
+      switchView("admin");
+      loadAdminPanel();
+    });
+
     btnNavSettings.addEventListener("click", () => switchView("settings"));
-    btnSignOut.addEventListener("click", async () => { await db.auth.signOut(); });
+    btnSignOut.addEventListener("click", async () => {
+      await db.auth.signOut();
+    });
 
     // Authentication State Management
     db.auth.onAuthStateChange(async (event, session) => {
@@ -1026,11 +1076,11 @@
 
       if (!isAuthListenerReady) return;
 
-      if (event === 'SIGNED_OUT') {
+      if (event === "SIGNED_OUT") {
         currentUser = null;
         currentProfile = null;
         switchView("auth");
-      } else if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
+      } else if ((event === "SIGNED_IN" || event === "TOKEN_REFRESHED") && session?.user) {
         currentUser = session.user;
         await handleUserSession();
       }
@@ -1054,9 +1104,12 @@
         currentProfile = profile;
         navUserBadge.innerHTML = renderRoleBadge(profile.username, profile.role);
 
-        // Control Panel Visibility based on App Roles
-        btnNavMod.style.display = (profile.role === "moderator" || profile.role === "app_admin") ? "inline-flex" : "none";
-        btnNavAdmin.style.display = (profile.role === "app_admin") ? "inline-flex" : "none";
+        btnNavMod.style.display =
+          (profile.role === "moderator" || profile.role === "app_admin")
+            ? "inline-flex" : "none";
+
+        btnNavAdmin.style.display =
+          profile.role === "app_admin" ? "inline-flex" : "none";
 
         await loadUserFamilyGroups();
         switchView("dashboard");
@@ -1091,6 +1144,7 @@
       e.preventDefault();
       hideAlert();
       isSignUpMode = !isSignUpMode;
+
       authTitle.textContent = isSignUpMode ? "Create an Account" : "Sign In to SpendWise";
       btnAuthSubmit.textContent = isSignUpMode ? "Sign Up" : "Sign In";
       authToggleText.textContent = isSignUpMode ? "Already have an account?" : "Don't have an account?";
@@ -1101,6 +1155,7 @@
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
+
       const email = authEmail.value.trim();
       const password = authPassword.value;
 
@@ -1118,6 +1173,7 @@
     btnGithubLogin.addEventListener("click", async (e) => {
       e.preventDefault();
       hideAlert();
+
       try {
         let redirectUrl = window.location.origin + window.location.pathname;
         redirectUrl = redirectUrl.replace(/\/index\.html?$/i, "").replace(/\/+$/, "");
@@ -1126,6 +1182,7 @@
           provider: "github",
           options: { redirectTo: redirectUrl || window.location.origin }
         });
+
         if (error) throw error;
       } catch (err) {
         showAlert(err.message || "Failed to initiate GitHub sign-in.");
@@ -1135,6 +1192,7 @@
     onboardingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
+
       const username = onboardingUsername.value.trim().toLowerCase();
 
       try {
@@ -1143,6 +1201,7 @@
           username: username,
           updated_at: new Date().toISOString()
         });
+
         if (error) throw error;
         await handleUserSession();
       } catch (err) {
@@ -1152,10 +1211,12 @@
 
     // Expenses Logic & Post Deletion Warning
     async function loadExpenses() {
-      expensesTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Loading transactions...</td></tr>';
+      expensesTbody.innerHTML =
+        '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Loading transactions...</td></tr>';
+
       try {
-        // Removed the nested join (family_groups(name)) to prevent 400 error
         let query = db.from("expenses").select("*").order("date", { ascending: false });
+
         if (expenseViewFilter.value === "personal") {
           query = query.eq("user_id", currentUser.id).is("family_id", null);
         }
@@ -1176,7 +1237,9 @@
       let total = 0;
 
       if (expenses.length === 0) {
-        expensesTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No entries found.</td></tr>';
+        expensesTbody.innerHTML =
+          '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No entries found.</td></tr>';
+
         totalSpendingEl.textContent = "$0.00";
         return;
       }
@@ -1185,14 +1248,15 @@
         const amountNum = parseFloat(item.amount) || 0;
         total += amountNum;
 
-        // Find group name locally
         let groupName = "Personal";
+
         if (item.family_id) {
-            const grp = userFamilyGroups.find(g => g.family_id === item.family_id);
-            groupName = grp ? grp.name : "Family";
+          const grp = userFamilyGroups.find(g => g.family_id === item.family_id);
+          groupName = grp ? grp.name : "Family";
         }
 
         const tr = document.createElement("tr");
+
         tr.innerHTML = `
           <td>${item.date}</td>
           <td>${item.title} ${item.is_flagged ? '<span style="color:var(--danger); font-size:0.75rem;">[FLAGGED]</span>' : ''}</td>
@@ -1205,9 +1269,13 @@
         `;
 
         tr.querySelector(".btn-danger").addEventListener("click", () => {
-          askConfirmation("Delete Expense Entry?", "Are you sure you want to delete this expense post entry? This action cannot be undone.", async () => {
-            await deleteExpense(item.id, item.receipt_path);
-          });
+          askConfirmation(
+            "Delete Expense Entry?",
+            "Are you sure you want to delete this expense post entry? This action cannot be undone.",
+            async () => {
+              await deleteExpense(item.id, item.receipt_path);
+            }
+          );
         });
 
         expensesTbody.appendChild(tr);
@@ -1221,6 +1289,7 @@
         if (receiptPath) {
           await db.storage.from("receipts").remove([receiptPath]);
         }
+
         const { error } = await db.from("expenses").delete().eq("id", expenseId);
         if (error) throw error;
 
@@ -1252,8 +1321,10 @@
         });
 
         if (error) throw error;
+
         expenseForm.reset();
         expenseDate.value = new Date().toISOString().split("T")[0];
+
         showAlert("Expense saved!", "success");
         await loadExpenses();
       } catch (err) {
@@ -1264,7 +1335,6 @@
     // Multiple Family Groups Logic
     async function loadUserFamilyGroups() {
       try {
-        // 1. Fetch flat memberships
         const { data: memberships, error } = await db
           .from("family_members")
           .select("family_id, role")
@@ -1272,16 +1342,27 @@
 
         if (error) throw error;
 
-        // 2. Loop and fetch group names to avoid API cache 400 error
         userFamilyGroups = [];
+
         for (const m of (memberships || [])) {
-          const { data: grp } = await db.from("family_groups").select("name").eq("id", m.family_id).single();
+          const { data: grp } = await db
+            .from("family_groups")
+            .select("name")
+            .eq("id", m.family_id)
+            .single();
+
           if (grp) {
-            userFamilyGroups.push({ family_id: m.family_id, role: m.role, name: grp.name });
+            userFamilyGroups.push({
+              family_id: m.family_id,
+              role: m.role,
+              name: grp.name
+            });
           }
         }
 
-        expenseFamilySelect.innerHTML = '<option value="">Personal Only (No Family Group)</option>';
+        expenseFamilySelect.innerHTML =
+          '<option value="">Personal Only (No Family Group)</option>';
+
         userFamilyGroups.forEach(m => {
           const opt = document.createElement("option");
           opt.value = m.family_id;
@@ -1303,11 +1384,16 @@
     createFamilyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
+
       const name = familyNameInput.value.trim();
       if (!name) return;
 
       try {
-        const { data: newGroupId, error } = await db.rpc("create_family_group", { group_name: name });
+        const { data: newGroupId, error } = await db.rpc(
+          "create_family_group",
+          { group_name: name }
+        );
+
         if (error) throw error;
 
         familyNameInput.value = "";
@@ -1320,34 +1406,63 @@
 
     async function renderPendingInvites() {
       const container = document.getElementById("pending-invites-container");
+
       try {
-        const { data: invites } = await db.from("family_invites").select("*").eq("invited_user_id", currentUser.id);
-        if (!invites || invites.length === 0) { container.innerHTML = "<p style='color:var(--text-muted);'>No pending invites.</p>"; return; }
+        const { data: invites } = await db
+          .from("family_invites")
+          .select("*")
+          .eq("invited_user_id", currentUser.id);
+
+        if (!invites || invites.length === 0) {
+          container.innerHTML = "<p style='color:var(--text-muted);'>No pending invites.</p>";
+          return;
+        }
+
         container.innerHTML = "";
+
         for (const inv of invites) {
-          const { data: grp } = await db.from("family_groups").select("name").eq("id", inv.family_id).single();
+          const { data: grp } = await db
+            .from("family_groups")
+            .select("name")
+            .eq("id", inv.family_id)
+            .single();
+
           const div = document.createElement("div");
           div.style = "display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid var(--border);";
-          div.innerHTML = `<span>Invited to <strong>${grp ? grp.name : 'Family Group'}</strong></span><div><button class="btn btn-sm accept-btn">Accept</button> <button class="btn btn-secondary btn-sm reject-btn">Decline</button></div>`;
+
+          div.innerHTML = `
+            <span>Invited to <strong>${grp ? grp.name : 'Family Group'}</strong></span>
+            <div>
+              <button class="btn btn-sm accept-btn">Accept</button>
+              <button class="btn btn-secondary btn-sm reject-btn">Decline</button>
+            </div>
+          `;
 
           div.querySelector(".accept-btn").onclick = async () => {
-              await db.rpc("accept_family_invite", { invite_id: inv.id });
-              showAlert("Joined group!", "success"); await loadFamilyView();
+            await db.rpc("accept_family_invite", { invite_id: inv.id });
+            showAlert("Joined group!", "success");
+            await loadFamilyView();
           };
+
           div.querySelector(".reject-btn").onclick = async () => {
-              await db.from("family_invites").delete().eq("id", inv.id);
-              await loadFamilyView();
+            await db.from("family_invites").delete().eq("id", inv.id);
+            await loadFamilyView();
           };
+
           container.appendChild(div);
         }
-      } catch (err) { container.innerHTML = `<p style="color:red;">${err.message}</p>`; }
+      } catch (err) {
+        container.innerHTML = `<p style="color:red;">${err.message}</p>`;
+      }
     }
 
     // Render family groups with member + shared expense lists
     async function renderFamilyGroupsList() {
       familyGroupsContainer.innerHTML = "";
+
       if (userFamilyGroups.length === 0) {
-        familyGroupsContainer.innerHTML = "<p style='color:var(--text-muted);'>No family groups joined yet.</p>";
+        familyGroupsContainer.innerHTML =
+          "<p style='color:var(--text-muted);'>No family groups joined yet.</p>";
         return;
       }
 
@@ -1397,18 +1512,25 @@
           </div>
         `;
 
-        // Wire invite form if present
         if (isGroupAdmin) {
           const form = div.querySelector(".invite-form");
           const input = div.querySelector(".invite-input");
+
           form.addEventListener("submit", async (ev) => {
             ev.preventDefault();
             hideAlert();
+
             const username = input.value.trim().toLowerCase();
             if (!username) return;
+
             try {
-              const { error } = await db.rpc("send_family_invite", { member_username: username });
+              const { error } = await db.rpc(
+                "send_family_invite",
+                { member_username: username }
+              );
+
               if (error) throw error;
+
               showAlert(`Invite sent to @${username}!`, "success");
               input.value = "";
             } catch (err) {
@@ -1419,7 +1541,6 @@
 
         familyGroupsContainer.appendChild(div);
 
-        // Load members + shared expenses for this group
         await renderGroupMembers(item.family_id);
         await renderGroupExpenses(item.family_id);
       }
@@ -1429,7 +1550,6 @@
       const tbody = familyGroupsContainer.querySelector(`.members-tbody-${groupId}`);
       if (!tbody) return;
 
-      // Fetch flatly to avoid API cache error
       const { data, error } = await db
         .from("family_members")
         .select("user_id, role, created_at")
@@ -1441,14 +1561,20 @@
       }
 
       if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No members.</td></tr>';
+        tbody.innerHTML =
+          '<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No members.</td></tr>';
         return;
       }
 
       tbody.innerHTML = "";
+
       for (const m of data) {
-        // Fetch usernames manually
-        const { data: pData } = await db.from("profiles").select("username").eq("id", m.user_id).single();
+        const { data: pData } = await db
+          .from("profiles")
+          .select("username")
+          .eq("id", m.user_id)
+          .single();
+
         const username = pData ? pData.username : "unknown";
 
         const tr = document.createElement("tr");
@@ -1457,6 +1583,7 @@
           <td>${m.role}</td>
           <td>${new Date(m.created_at).toLocaleDateString()}</td>
         `;
+
         tbody.appendChild(tr);
       }
     }
@@ -1465,7 +1592,6 @@
       const tbody = familyGroupsContainer.querySelector(`.expenses-tbody-${groupId}`);
       if (!tbody) return;
 
-      // Fetch flatly to avoid API cache error
       const { data, error } = await db
         .from("expenses")
         .select("*")
@@ -1478,14 +1604,20 @@
       }
 
       if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No shared expenses yet.</td></tr>';
+        tbody.innerHTML =
+          '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No shared expenses yet.</td></tr>';
         return;
       }
 
       tbody.innerHTML = "";
+
       for (const item of data) {
-        // Fetch usernames manually
-        const { data: pData } = await db.from("profiles").select("username").eq("id", item.user_id).single();
+        const { data: pData } = await db
+          .from("profiles")
+          .select("username")
+          .eq("id", item.user_id)
+          .single();
+
         const username = pData ? pData.username : "unknown";
 
         const tr = document.createElement("tr");
@@ -1496,15 +1628,22 @@
           <td>$${parseFloat(item.amount).toFixed(2)}</td>
           <td>@${username}</td>
         `;
+
         tbody.appendChild(tr);
       }
     }
 
     // Moderator Panel Logic
     async function loadModPanel() {
-      modTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading moderation queue...</td></tr>';
+      modTbody.innerHTML =
+        '<tr><td colspan="5" style="text-align:center;">Loading moderation queue...</td></tr>';
+
       try {
-        const { data: expenses, error } = await db.from("expenses").select("*").order("created_at", { ascending: false });
+        const { data: expenses, error } = await db
+          .from("expenses")
+          .select("*")
+          .order("created_at", { ascending: false });
+
         if (error) throw error;
         renderModTable(expenses || []);
       } catch (err) {
@@ -1514,6 +1653,7 @@
 
     function renderModTable(expenses) {
       modTbody.innerHTML = "";
+
       if (expenses.length === 0) {
         modTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No entries.</td></tr>';
         return;
@@ -1521,6 +1661,7 @@
 
       expenses.forEach(item => {
         const tr = document.createElement("tr");
+
         tr.innerHTML = `
           <td>${item.user_id.substring(0, 8)}...</td>
           <td>${item.title}</td>
@@ -1531,6 +1672,7 @@
             <button class="btn btn-danger btn-sm" onclick="confirmModDelete('${item.id}', '${item.receipt_path || ''}')">Remove</button>
           </td>
         `;
+
         modTbody.appendChild(tr);
       });
     }
@@ -1545,17 +1687,27 @@
     };
 
     window.confirmModDelete = function(id, receiptPath) {
-      askConfirmation("Remove Post?", "Moderator: Are you sure you want to permanently delete this expense entry?", async () => {
-        await deleteExpense(id, receiptPath);
-        await loadModPanel();
-      });
+      askConfirmation(
+        "Remove Post?",
+        "Moderator: Are you sure you want to permanently delete this expense entry?",
+        async () => {
+          await deleteExpense(id, receiptPath);
+          await loadModPanel();
+        }
+      );
     };
 
-    // Admin Panel Logic (Manage Roles, Add Moderators, Delete Users)
+    // Admin Panel Logic (Manage User/Moderator Roles and Delete Users)
     async function loadAdminPanel() {
-      adminTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading directory...</td></tr>';
+      adminTbody.innerHTML =
+        '<tr><td colspan="5" style="text-align:center;">Loading directory...</td></tr>';
+
       try {
-        const { data: profiles, error } = await db.from("profiles").select("*").order("updated_at", { ascending: false });
+        const { data: profiles, error } = await db
+          .from("profiles")
+          .select("*")
+          .order("updated_at", { ascending: false });
+
         if (error) throw error;
         renderAdminTable(profiles || []);
       } catch (err) {
@@ -1565,79 +1717,103 @@
 
     function renderAdminTable(profiles) {
       adminTbody.innerHTML = "";
+
       profiles.forEach(p => {
         const tr = document.createElement("tr");
-        // Tag the row with the user's UUID so we can target it for removal
         tr.setAttribute("data-user-id", p.id);
+
         tr.innerHTML = `
           <td>${p.id.substring(0, 8)}...</td>
           <td>@${p.username}</td>
-          <td><span class="badge ${p.role === 'app_admin' ? 'badge-admin' : p.role === 'moderator' ? 'badge-mod' : 'badge-user'}">${p.role}</span></td>
+          <td>
+            <span class="badge ${p.role === 'app_admin' ? 'badge-admin' : p.role === 'moderator' ? 'badge-mod' : 'badge-user'}">
+              ${p.role}
+            </span>
+          </td>
           <td>
             <select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
               <option value="user" ${p.role === 'user' ? 'selected' : ''}>User</option>
               <option value="moderator" ${p.role === 'moderator' ? 'selected' : ''}>Moderator</option>
-              <option value="app_admin" ${p.role === 'app_admin' ? 'selected' : ''}>App Admin</option>
+              ${p.role === 'app_admin' ? '<option value="app_admin" selected disabled>App Admin (existing)</option>' : ''}
             </select>
           </td>
           <td>
             <button class="btn btn-danger btn-sm" onclick="confirmDeleteUserAccount('${p.id}', '${p.username}')">Delete User</button>
           </td>
         `;
+
         adminTbody.appendChild(tr);
       });
     }
 
+    // App Admin promotion is disabled in this panel.
+    // Existing App Admin accounts can still be viewed or demoted.
     window.changeUserRole = function(userId, newRole) {
-      askConfirmation("Change Role?", `Change the role of user to "${newRole}"?`, async () => {
-        try {
-          const { error } = await db.from("profiles").update({ role: newRole }).eq("id", userId);
-          if (error) throw error;
-          showAlert("Role updated successfully.", "success");
-          await loadAdminPanel();
-        } catch (err) {
-          showAlert("Failed to update role: " + err.message);
+      if (!["user", "moderator"].includes(newRole)) {
+        showAlert("Assigning the App Admin role is disabled in this panel.");
+        return;
+      }
+
+      askConfirmation(
+        "Change Role?",
+        `Change the role of user to "${newRole}"?`,
+        async () => {
+          try {
+            const { error } = await db
+              .from("profiles")
+              .update({ role: newRole })
+              .eq("id", userId);
+
+            if (error) throw error;
+
+            showAlert("Role updated successfully.", "success");
+            await loadAdminPanel();
+          } catch (err) {
+            showAlert("Failed to update role: " + err.message);
+          }
         }
-      });
+      );
     };
 
-    // Admin delete: verifies the row was actually removed (RLS-safe), then
-    // fades the row out of the DOM. The SQL trigger `handle_profile_auth_cleanup`
-    // also removes the underlying auth.users row, so the user truly disappears.
+    // Admin delete: verifies the row was actually removed (RLS-safe).
+    // The SQL trigger handle_profile_auth_cleanup also removes auth.users.
     window.confirmDeleteUserAccount = function(userId, username) {
-      askConfirmation("DELETE USER ACCOUNT?", `PERMANENTLY delete account @${username}? All expenses and profile data will be removed!`, async () => {
-        try {
-          const row = adminTbody.querySelector(`tr[data-user-id="${userId}"]`);
+      askConfirmation(
+        "DELETE USER ACCOUNT?",
+        `PERMANENTLY delete account @${username}? All expenses and profile data will be removed!`,
+        async () => {
+          try {
+            const row = adminTbody.querySelector(`tr[data-user-id="${userId}"]`);
 
-          const { data: deletedRows, error } = await db
-            .from("profiles")
-            .delete()
-            .eq("id", userId)
-            .select();
+            const { data: deletedRows, error } = await db
+              .from("profiles")
+              .delete()
+              .eq("id", userId)
+              .select();
 
-          if (error) throw error;
-          if (!deletedRows || deletedRows.length === 0) {
-            throw new Error("Delete was blocked by the database (are you trying to delete the last app admin?).");
+            if (error) throw error;
+
+            if (!deletedRows || deletedRows.length === 0) {
+              throw new Error("Delete was blocked by the database (are you trying to delete the last app admin?).");
+            }
+
+            if (row) {
+              row.style.transition = "opacity 0.25s ease";
+              row.style.opacity = "0";
+              setTimeout(() => row.remove(), 250);
+            }
+
+            showAlert(`User @${username} was deleted.`, "success");
+            await loadAdminPanel();
+          } catch (err) {
+            showAlert("Failed to delete user: " + err.message);
+            await loadAdminPanel();
           }
-
-          if (row) {
-            row.style.transition = "opacity 0.25s ease";
-            row.style.opacity = "0";
-            setTimeout(() => row.remove(), 250);
-          }
-
-          showAlert(`User @${username} was deleted.`, "success");
-          await loadAdminPanel();
-        } catch (err) {
-          showAlert("Failed to delete user: " + err.message);
-          await loadAdminPanel();
         }
-      });
+      );
     };
 
     // User Self Account Deletion Warning
-    // Verified with .select() (RLS-safe). The DB trigger also removes
-    // auth.users + cascades expenses, so this is a permanent wipe.
     btnUserDeleteSelfData.addEventListener("click", () => {
       askConfirmation(
         "DELETE YOUR ACCOUNT?",
@@ -1651,14 +1827,16 @@
               .select();
 
             if (error) throw error;
+
             if (!deletedRows || deletedRows.length === 0) {
               throw new Error("Deletion was blocked (you may be the last remaining app admin — promote another admin first).");
             }
 
-            // The auth.users row is already gone via the DB trigger. Clear the
-            // local session best-effort — signOut may 401 since the user no
-            // longer exists, but the local session will be wiped regardless.
-            try { await db.auth.signOut(); } catch (_) { /* ignore */ }
+            try {
+              await db.auth.signOut();
+            } catch (_) {
+              // Ignore sign-out error if the account no longer exists.
+            }
 
             showAlert("Account deleted successfully.", "success");
           } catch (err) {
@@ -1672,11 +1850,14 @@
     passwordForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert();
+
       const newPassword = document.getElementById("new-password").value;
 
       const { error } = await db.auth.updateUser({ password: newPassword });
-      if (error) showAlert(error.message);
-      else {
+
+      if (error) {
+        showAlert(error.message);
+      } else {
         showAlert("Password updated successfully!", "success");
         document.getElementById("new-password").value = "";
       }
