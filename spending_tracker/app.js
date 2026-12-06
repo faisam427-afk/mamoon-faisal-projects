@@ -1,4 +1,3 @@
-
 // app.js
 
 // Initialize Supabase Client (Requires config.js to be loaded first)
@@ -546,6 +545,12 @@ function renderRoleBadge(username, role) {
 function askConfirmation(title, message, callback) {
   document.getElementById("modal-confirm-title").textContent = title;
   document.getElementById("modal-confirm-message").textContent = message;
+
+  // Keep the confirmation button label short and consistent for every action.
+  if (btnModalConfirmAction) {
+    btnModalConfirmAction.textContent = "Yes";
+  }
+
   confirmActionCallback = callback;
   modalConfirm.style.display = "flex";
 }
@@ -760,7 +765,6 @@ authToggleLink.addEventListener("click", (e) => {
     isSignUpMode ? "Already have an account?" : "Don't have an account?";
 
   authToggleLink.textContent = isSignUpMode ? "Sign In" : "Sign Up";
-  passwordHint.style.display = isSignUpMode ? "block" : "none";
 });
 
 authForm.addEventListener("submit", async (e) => {
@@ -1283,6 +1287,13 @@ window.confirmModDelete = function(id, receiptPath) {
 // ADMIN PANEL
 // ============================================
 async function loadAdminPanel() {
+  // Only app admins can load the admin panel.
+  if (currentProfile?.role !== "app_admin") {
+    showAlert("Access denied. Only app admins can open the admin panel.");
+    switchView("dashboard");
+    return;
+  }
+
   adminTbody.innerHTML =
     '<tr><td colspan="5" style="text-align:center;">Loading...</td></tr>';
 
@@ -1311,11 +1322,14 @@ async function loadAdminPanel() {
           </span>
         </td>
         <td>
-          <select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
-            <option value="user" ${p.role === "user" ? "selected" : ""}>User</option>
-            <option value="moderator" ${p.role === "moderator" ? "selected" : ""}>Moderator</option>
-            <option value="app_admin" ${p.role === "app_admin" ? "selected" : ""}>App Admin</option>
-          </select>
+          ${
+            p.role === "app_admin"
+              ? '<span class="badge badge-admin">Protected Admin</span>'
+              : `<select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
+                  <option value="user" ${p.role === "user" ? "selected" : ""}>User</option>
+                  <option value="moderator" ${p.role === "moderator" ? "selected" : ""}>Moderator</option>
+                </select>`
+          }
         </td>
         <td>
           <button class="btn btn-danger btn-sm" onclick="confirmDeleteUserAccount('${p.id}', '${p.username}')">
@@ -1332,6 +1346,19 @@ async function loadAdminPanel() {
 }
 
 window.changeUserRole = function(userId, newRole) {
+  // Verify the current profile is an app admin.
+  if (currentProfile?.role !== "app_admin") {
+    showAlert("Access denied. Only app admins can change user roles.");
+    return;
+  }
+
+  // App admins cannot promote accounts to app_admin through this function.
+  if (!["user", "moderator"].includes(newRole)) {
+    showAlert("Invalid role. Accounts can only be assigned User or Moderator here.");
+    loadAdminPanel();
+    return;
+  }
+
   askConfirmation(
     "Change Role?",
     `Change role to "${newRole}"?`,
