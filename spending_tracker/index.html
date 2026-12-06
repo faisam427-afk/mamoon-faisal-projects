@@ -664,7 +664,7 @@
       <div class="card">
         <h2 class="card-title">⚙️ Admin Panel — Manage Staff & Users</h2>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-          Admins have complete control to assign app roles (User, Moderator, App Admin) and manage user accounts.
+          Admins can manage user accounts and assign or remove moderator permissions.
         </p>
         <div class="table-responsive">
           <table>
@@ -749,7 +749,7 @@
       </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="btn-modal-cancel">Cancel</button>
-        <button class="btn btn-danger" id="btn-modal-confirm-action">Yes, Delete</button>
+        <button class="btn btn-danger" id="btn-modal-confirm-action">Yes</button>
       </div>
     </div>
   </div>
@@ -1868,11 +1868,15 @@
           <td>@${p.username}</td>
           <td><span class="badge ${p.role === 'app_admin' ? 'badge-admin' : p.role === 'moderator' ? 'badge-mod' : 'badge-user'}">${p.role}</span></td>
           <td>
-            <select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
-              <option value="user" ${p.role === 'user' ? 'selected' : ''}>User</option>
-              <option value="moderator" ${p.role === 'moderator' ? 'selected' : ''}>Moderator</option>
-              <option value="app_admin" ${p.role === 'app_admin' ? 'selected' : ''}>App Admin</option>
-            </select>
+            ${p.role === 'app_admin'
+              ? '<span class="badge badge-admin">Protected App Admin</span>'
+              : `
+                <select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
+                  <option value="user" ${p.role === 'user' ? 'selected' : ''}>User</option>
+                  <option value="moderator" ${p.role === 'moderator' ? 'selected' : ''}>Moderator</option>
+                </select>
+              `
+            }
           </td>
           <td>
             <button class="btn btn-danger btn-sm" onclick="confirmDeleteUserAccount('${p.id}', '${p.username}')">Delete User</button>
