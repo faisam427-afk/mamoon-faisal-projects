@@ -258,29 +258,6 @@
 
     .hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Spending Trends */
-    .trends-category-item { margin-bottom: 18px; }
-    .trends-category-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 7px;
-      font-size: 0.875rem;
-    }
-    .trends-progress {
-      height: 10px;
-      background: var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-    .trends-progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 20px;
-    }
-    .trends-ai-insights { white-space: pre-line; line-height: 1.8; }
-
     /* Modals */
     .modal-overlay {
       position: fixed;
@@ -309,7 +286,7 @@
     .modal-lg { max-width: 640px; }
 
     .modal-header { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
-    .modal-body { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; white-space: pre-line; }
+    .modal-body { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
 
     .modal-warning-box {
       background-color: var(--warning-bg);
@@ -319,7 +296,6 @@
       color: var(--text);
       font-size: 0.85rem;
       margin-bottom: 16px;
-      white-space: normal;
     }
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
@@ -330,7 +306,6 @@
       overflow-y: auto;
       padding-right: 10px;
       text-align: left;
-      white-space: normal;
     }
 
     .privacy-body h3 {
@@ -416,7 +391,6 @@
         <button class="btn btn-secondary btn-sm" id="btn-nav-mod" style="display: none;">🛡️ Mod Panel</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-admin" style="display: none;">⚙️ Admin Panel</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-currency">💱 Currency Center</button>
-        <button class="btn btn-secondary btn-sm" id="btn-nav-trends">📈 Trends</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-settings">👤 Settings</button>
         <button class="btn btn-secondary btn-sm" id="btn-sign-out">Sign Out</button>
       </div>
@@ -447,7 +421,7 @@
 
         <button type="button" class="btn btn-github" id="btn-github-login">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38-.01-.82-.01-1.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
           </svg>
           Sign in with GitHub
         </button>
@@ -540,7 +514,6 @@
             <div class="form-group">
               <label for="expense-receipt">Attach Receipt (Optional)</label>
               <input type="file" id="expense-receipt" accept="image/jpeg,image/png,application/pdf" />
-              <p class="hint">JPEG, PNG, or PDF · max 5 MB.</p>
             </div>
           </div>
 
@@ -633,66 +606,6 @@
           Changing your default currency only affects new expenses. Existing expenses keep their original currency. Exchange rates are indicative and may not be live market rates.
         </p>
       </div>
-    </section>
-
-    <!-- VIEW: SPENDING TRENDS -->
-    <section id="trends-view" class="view-section">
-      <div class="card">
-        <h2 class="card-title">📈 Spending Trends</h2>
-        <p style="color: var(--text-muted); margin-bottom: 14px;">
-          Review your spending patterns and get AI-generated observations based on the expenses you have submitted to SpendWise.
-        </p>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="trends-period">Analysis period</label>
-            <select id="trends-period">
-              <option value="week">Weekly</option>
-              <option value="month">Monthly</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="trends-date">Choose a date in the period</label>
-            <input type="date" id="trends-date" required />
-          </div>
-        </div>
-
-        <button type="button" class="btn" id="btn-trends-generate">Generate Trends</button>
-        <p id="trends-status" class="hint" role="status" aria-live="polite" style="margin-top: 10px;">
-          Choose a period and date, then generate your spending trends.
-        </p>
-      </div>
-
-      <div id="trends-results" style="display: none;">
-        <div class="summary-card">
-          <h3>Total Spending</h3>
-          <div class="total-amount" id="trends-total">—</div>
-          <p id="trends-period-label" style="font-size: 0.85rem; margin-top: 6px;"></p>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">🏆 Highest Spending Category</h2>
-          <h3 id="trends-top-category">—</h3>
-          <p id="trends-top-details" class="hint"></p>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">Category Breakdown</h2>
-          <div id="trends-category-list">No category data available.</div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">🤖 AI Spending Analysis</h2>
-          <div id="trends-ai-insights" class="trends-ai-insights">Your AI observations will appear here.</div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">📊 Previous Period Comparison</h2>
-          <h3 id="trends-comparison">—</h3>
-          <p id="trends-comparison-details" class="hint"></p>
-        </div>
-      </div>
-      <p class="hint">AI-generated observations are informational and may contain errors. Check the figures against your expense records.</p>
     </section>
 
     <!-- VIEW 5: FAMILY GROUPS -->
@@ -792,7 +705,7 @@
         <div class="form-group" style="margin-bottom: 24px;">
           <label style="font-weight: 600; font-size: 0.95rem; margin-bottom: 6px;">Export Personal Data</label>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
-            Save a JSON archive of your profile, expenses, family memberships, and pending invitations. Receipt files are referenced via short-lived signed URLs, not embedded.
+            Save a complete JSON archive of your personal records and transaction history.
           </p>
           <button class="btn btn-secondary" id="btn-trigger-download" style="width: 100%;">
             📥 Download My Data
@@ -803,7 +716,7 @@
 
         <h3 style="font-size: 0.95rem; color: var(--danger); margin-bottom: 8px;">Delete Account Data</h3>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
-          Permanently remove your profile, expenses, uploaded receipt images, family memberships, and login credentials.
+          Permanently remove all your expenses, uploaded receipt images, and profile data.
         </p>
         <button class="btn btn-danger" id="btn-user-delete-self-data" style="width: 100%;">
           🔥 Delete My Account & Data
@@ -864,7 +777,7 @@
     <div class="modal modal-lg">
       <div class="modal-header" id="modal-privacy-title">SpendWise Privacy Policy</div>
       <div class="modal-body privacy-body">
-        <p class="privacy-updated">Last Updated: December 13, 2026</p>
+        <p class="privacy-updated">Last Updated: November 15, 2026</p>
 
         <h3>1. Agreement to This Policy</h3>
         <p>
@@ -906,26 +819,7 @@
           administrators, or moderators to see.
         </p>
 
-        <h3>5. AI Features and Spending Trends</h3>
-        <p>
-          SpendWise's Trends feature uses Google's Gemini AI service to generate written observations about
-          your spending. To do this, SpendWise calculates totals from your expenses (converted to a single
-          common currency) and sends <strong>aggregated figures only</strong> to Gemini — specifically:
-          the period dates, the total amount spent, the number of transactions, the category names and
-          their totals/percentages, and the equivalent totals for the previous comparison period.
-        </p>
-        <p>
-          SpendWise does <strong>not</strong> send your expense titles, merchant names, receipt files,
-          account identifiers, or any other free-text you may have entered to Google's Gemini AI service.
-          Only the categories chosen from the fixed drop-down list, their aggregated amounts, and the
-          period dates leave our systems.
-        </p>
-        <p>
-          AI-generated observations may be inaccurate and are provided for informational purposes only.
-          They are not financial advice.
-        </p>
-
-        <h3>6. Information We Do Not Collect or Store</h3>
+        <h3>5. Information We Do Not Collect or Store</h3>
         <p>SpendWise does not collect or store:</p>
         <ul>
           <li>Your physical location or GPS coordinates.</li>
@@ -939,56 +833,28 @@
           advertisers.
         </p>
 
-        <h3>7. Data Deletion</h3>
+        <h3>6. Data Deletion</h3>
         <p>You have the right to delete your content and account.</p>
         <p>
-          When you delete an expense, a family group, or your account, SpendWise removes the associated
-          rows from its active database tables and, where applicable, removes the associated receipt files
-          from its storage bucket. Because of the way online services operate, you should understand the
-          following limits on "permanent" deletion:
-        </p>
-        <ul>
-          <li>
-            <strong>Backups.</strong> Routine database and storage backups may retain copies of data for a
-            limited period before those backups are overwritten as part of normal backup rotation. Backups
-            are not used to restore individual user content on request.
-          </li>
-          <li>
-            <strong>Third-party AI processing.</strong> The Trends feature sends aggregated figures (never
-            titles, receipt files, or account identifiers) to Google's Gemini service. We cannot guarantee
-            deletion of that data from Google's systems, because Gemini's retention policies are outside
-            our control. See Section 5.
-          </li>
-          <li>
-            <strong>Family-group content.</strong> Expenses you shared with a family group remain visible to
-            that group until you delete the expense or the group is removed. Deleting only your account
-            does not automatically delete expenses you previously shared with a group.
-          </li>
-          <li>
-            <strong>Content you exported.</strong> Any JSON file you downloaded via Settings → Download My
-            Data is outside our systems as soon as it leaves your browser, and we cannot delete it.
-          </li>
-        </ul>
-        <p>
-          If you need verification that specific data has been deleted from active systems, contact the
-          SpendWise administrators.
+          <strong>Anything deleted from SpendWise is completely and permanently deleted.</strong>
+          Deleted information is not retained, recovered, or kept in our records.
         </p>
 
-        <h3>8. Cookies and Login Sessions</h3>
+        <h3>7. Cookies and Login Sessions</h3>
         <p>
           SpendWise uses cookies and session information to maintain authentication and keep users
           logged in. These are necessary for the application to function properly.
         </p>
         <p>You may need to sign in again if you clear your cookies or end your session.</p>
 
-        <h3>9. Data Security</h3>
+        <h3>8. Data Security</h3>
         <p>
           We take the security of user information seriously. Password hashing, account authentication,
           and access controls are used to help protect user information and prevent unauthorized access.
         </p>
         <p>However, no online application can guarantee absolute security.</p>
 
-        <h3>10. Changes to This Privacy Policy</h3>
+        <h3>9. Changes to This Privacy Policy</h3>
         <p>
           SpendWise may update this Privacy Policy when application features or data practices change.
           Any updated policy will be made available within the application.
@@ -998,7 +864,7 @@
           updated policy.
         </p>
 
-        <h3>11. Contact</h3>
+        <h3>10. Contact</h3>
         <p>
           For questions, concerns, or requests regarding this Privacy Policy or your account
           information, please contact the SpendWise application administrators.
@@ -1027,23 +893,6 @@
       }
     });
 
-    // Safe DOM builder — prevents HTML injection from user-supplied values.
-    function el(tag, attrs = {}, ...children) {
-      const node = document.createElement(tag);
-      for (const [k, v] of Object.entries(attrs || {})) {
-        if (v === false || v === null || v === undefined) continue;
-        if (k === "className") node.className = v;
-        else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
-        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
-        else node.setAttribute(k, String(v));
-      }
-      for (const c of children.flat(Infinity)) {
-        if (c === null || c === undefined || c === false) continue;
-        node.append(c instanceof Node ? c : document.createTextNode(String(c)));
-      }
-      return node;
-    }
-
     // State Variables
     let currentUser = null;
     let currentProfile = null;
@@ -1066,8 +915,7 @@
       mod: document.getElementById("mod-view"),
       admin: document.getElementById("admin-view"),
       settings: document.getElementById("settings-view"),
-      currency: document.getElementById("currency-view"),
-      trends: document.getElementById("trends-view")
+      currency: document.getElementById("currency-view")
     };
 
     const btnNavDashboard = document.getElementById("btn-nav-dashboard");
@@ -1075,7 +923,6 @@
     const btnNavMod = document.getElementById("btn-nav-mod");
     const btnNavAdmin = document.getElementById("btn-nav-admin");
     const btnNavCurrency = document.getElementById("btn-nav-currency");
-    const btnNavTrends = document.getElementById("btn-nav-trends");
     const btnNavSettings = document.getElementById("btn-nav-settings");
     const btnSignOut = document.getElementById("btn-sign-out");
 
@@ -1132,6 +979,8 @@
 
     // ============================================
     // CURRENCY CENTER
+    // Rates are loaded through the Supabase Edge Function. The API key stays
+    // in Supabase Secrets and is never exposed in this page.
     // ============================================
     const CURRENCY_CACHE_KEY = "spendwise_exchange_rates_v1";
     const CURRENCY_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
@@ -1183,6 +1032,7 @@
       const toRate = Number(exchangeRates[toCurrency]);
       if (!Number.isFinite(fromRate) || fromRate <= 0 || !Number.isFinite(toRate) || toRate <= 0) return null;
 
+      // The exchange-rate feed is USD-based: source -> USD -> destination.
       return (value / fromRate) * toRate;
     }
 
@@ -1246,10 +1096,7 @@
       const counts = {};
       let totalUSD = 0;
       let totalSelected = 0;
-      // Fix: don't pre-fail when rates are missing — same-currency items
-      // convert without rates. Only flip this to false if a real cross-
-      // currency conversion actually fails inside the loop.
-      let canConvertAll = true;
+      let canConvertAll = Boolean(exchangeRates);
 
       currencyExpenses.forEach(item => {
         const code = (item.currency || "USD").toUpperCase();
@@ -1389,7 +1236,7 @@
       }
     });
 
-    // Privacy Policy Modal Open/Close
+    // Privacy Policy Modal Open/Close (link is present in the footer on every view)
     function openPrivacyModal(e) {
       if (e) e.preventDefault();
       modalPrivacy.style.display = "flex";
@@ -1404,6 +1251,7 @@
     linkPrivacy2.addEventListener("click", openPrivacyModal);
     btnPrivacyClose.addEventListener("click", closePrivacyModal);
 
+    // Close privacy modal by clicking the dark overlay or pressing Escape
     modalPrivacy.addEventListener("click", (e) => {
       if (e.target === modalPrivacy) closePrivacyModal();
     });
@@ -1419,86 +1267,27 @@
     btnDownloadAcceptProceed.addEventListener("click", async () => {
       modalDownloadRisk.style.display = "none";
       try {
-        // 1. Pull everything in parallel
-        const [profileRes, expensesRes, membershipsRes, invitesRes] = await Promise.all([
-          db.from("profiles")
-            .select("id, username, role, default_currency, updated_at")
-            .eq("id", currentUser.id)
-            .maybeSingle(),
-          db.from("expenses").select("*").eq("user_id", currentUser.id),
-          db.from("family_members").select("family_id, role, created_at").eq("user_id", currentUser.id),
-          db.from("family_invites").select("*").eq("invited_user_id", currentUser.id),
-        ]);
+        const { data, error } = await db.from("expenses").select("*").eq("user_id", currentUser.id);
+        if (error) throw error;
 
-        if (expensesRes.error) throw expensesRes.error;
-        if (membershipsRes.error) throw membershipsRes.error;
-        if (invitesRes.error) throw invitesRes.error;
-
-        // 2. Resolve family group names for memberships
-        const memberships = membershipsRes.data || [];
-        const familyNames = {};
-        for (const m of memberships) {
-          const { data: g } = await db.from("family_groups")
-            .select("name").eq("id", m.family_id).single();
-          if (g) familyNames[m.family_id] = g.name;
-        }
-
-        // 3. Issue short-lived signed URLs for receipt files
-        const expenses = expensesRes.data || [];
-        const receiptLinks = {};
-        for (const e of expenses) {
-          if (!e.receipt_path) continue;
-          try {
-            const { data: su } = await db.storage
-              .from("receipts").createSignedUrl(e.receipt_path, 300);
-            if (su?.signedUrl) receiptLinks[e.id] = su.signedUrl;
-          } catch (_) { /* ignore individual failures */ }
-        }
-
-        // 4. Compose the export
-        const exportData = {
-          exported_at: new Date().toISOString(),
-          account: {
-            id: currentUser.id,
-            email: currentUser.email || null,
-            profile: profileRes.data || null,
-          },
-          expenses: expenses.map(e => ({
-            ...e,
-            receipt_url: receiptLinks[e.id] || null,
-            receipt_url_note: receiptLinks[e.id]
-              ? "Signed URL valid for 5 minutes. Re-export to refresh."
-              : (e.receipt_path ? "Could not sign receipt URL at export time." : null),
-          })),
-          family_memberships: memberships.map(m => ({
-            ...m,
-            family_name: familyNames[m.family_id] || null,
-          })),
-          pending_invites: invitesRes.data || [],
-        };
-
-        // 5. Download
-        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(data || [], null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `spendwise_data_${currentProfile.username}_${new Date().toISOString().split("T")[0]}.json`;
-        document.body.appendChild(a);
+        a.download = `spendwise_data_${currentProfile.username}.json`;
         a.click();
-        a.remove();
         URL.revokeObjectURL(url);
-
         showAlert("Data export downloaded successfully.", "success");
       } catch (err) {
         showAlert("Failed to export data: " + err.message);
       }
     });
 
-    // Role Badge Display Helper (returns a DOM node)
+    // Role Badge Display Helper
     function renderRoleBadge(username, role) {
       const roleClass = role === 'app_admin' ? 'badge-admin' : role === 'moderator' ? 'badge-mod' : 'badge-user';
       const roleLabel = role === 'app_admin' ? 'Admin' : role === 'moderator' ? 'Mod' : 'User';
-      return el("span", {}, `@${username} `, el("span", { className: `badge ${roleClass}` }, roleLabel));
+      return `@${username} <span class="badge ${roleClass}">${roleLabel}</span>`;
     }
 
     // Navigation Listeners
@@ -1509,130 +1298,6 @@
     btnNavCurrency.addEventListener("click", async () => { switchView("currency"); await loadCurrencyCenter(); });
     btnNavSettings.addEventListener("click", () => switchView("settings"));
     btnSignOut.addEventListener("click", async () => { await db.auth.signOut(); });
-
-    // ============================================
-    // SPENDING TRENDS
-    // ============================================
-    const trendsPeriodSelect = document.getElementById("trends-period");
-    const trendsDateInput = document.getElementById("trends-date");
-    const trendsGenerateButton = document.getElementById("btn-trends-generate");
-    const trendsStatus = document.getElementById("trends-status");
-    const trendsResults = document.getElementById("trends-results");
-
-    function getLocalDateString(date = new Date()) {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const day = String(date.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
-    }
-
-    trendsDateInput.value = getLocalDateString();
-
-    function renderTrends(data) {
-      const currency = (data.currency || "USD").toUpperCase();
-
-      const totalNum = Number(data.total);
-      document.getElementById("trends-total").textContent =
-        Number.isFinite(totalNum) ? formatCurrency(totalNum, currency) : "—";
-      document.getElementById("trends-period-label").textContent = data.period || "";
-
-      const topCategory = data.top_category || {};
-      document.getElementById("trends-top-category").textContent = topCategory.name || "No spending data";
-      document.getElementById("trends-top-details").textContent = topCategory.name
-        ? `${formatCurrency(topCategory.amount, currency)} · ${Number(topCategory.percentage || 0).toFixed(1)}% of total spending`
-        : "No category data available for this period.";
-
-      const categoryContainer = document.getElementById("trends-category-list");
-      categoryContainer.replaceChildren();
-      const categories = Array.isArray(data.categories) ? data.categories : [];
-
-      if (!categories.length) {
-        categoryContainer.textContent = "No expenses found for this period.";
-      } else {
-        categories.forEach(category => {
-          const name = String(category.name || category.category || "Other");
-          const amount = Number(category.total ?? category.amount) || 0;
-          const percentage = Math.max(0, Math.min(100, Number(category.percentage) || 0));
-
-          const header = el("div", { className: "trends-category-header" },
-            el("strong", {}, name),
-            el("span", {}, `${formatCurrency(amount, currency)} · ${percentage.toFixed(1)}%`)
-          );
-          const fill = el("div", { className: "trends-progress-fill" });
-          fill.style.width = `${percentage}%`;
-          const progress = el("div", { className: "trends-progress" }, fill);
-
-          categoryContainer.appendChild(el("div", { className: "trends-category-item" }, header, progress));
-        });
-      }
-
-      const insights = Array.isArray(data.insights) ? data.insights : [];
-      document.getElementById("trends-ai-insights").textContent = insights.length
-        ? insights.map((insight, index) => `${index + 1}. ${String(insight)}`).join("\n\n")
-        : "No AI observations were returned.";
-
-      // Comparison — treat null/undefined change_percentage as "not available".
-      const comparison = data.comparison || {};
-      const rawChange = comparison.change_percentage;
-      const changeNum = rawChange === null || rawChange === undefined ? null : Number(rawChange);
-
-      document.getElementById("trends-comparison").textContent =
-        changeNum !== null && Number.isFinite(changeNum)
-          ? `${changeNum > 0 ? "+" : ""}${changeNum.toFixed(1)}%`
-          : "Not available";
-      document.getElementById("trends-comparison-details").textContent =
-        comparison.description || "Previous period comparison is unavailable.";
-
-      trendsResults.style.display = "block";
-    }
-
-    async function generateTrends() {
-      if (!currentUser) {
-        trendsStatus.textContent = "Please sign in to view your spending trends.";
-        return;
-      }
-      if (!trendsDateInput.value) {
-        trendsStatus.textContent = "Please choose a date.";
-        return;
-      }
-
-      trendsGenerateButton.disabled = true;
-      trendsGenerateButton.textContent = "Analyzing...";
-      trendsStatus.textContent = "Calculating spending statistics and generating AI observations...";
-
-      try {
-        const { data, error } = await db.functions.invoke("weekly-trends", {
-          body: {
-            period: trendsPeriodSelect.value,
-            selectedDate: trendsDateInput.value
-          }
-        });
-
-        if (error) {
-          let message = error.message || "The Trends request failed.";
-          if (error.context && typeof error.context.json === "function") {
-            try {
-              const details = await error.context.json();
-              if (details?.error) message = details.error;
-            } catch (_) { /* Keep the original error message. */ }
-          }
-          throw new Error(message);
-        }
-        if (!data || data.error) throw new Error(data?.error || "No Trends data was returned.");
-
-        renderTrends(data);
-        trendsStatus.textContent = "Spending trends generated successfully.";
-      } catch (err) {
-        trendsResults.style.display = "none";
-        trendsStatus.textContent = `Unable to generate trends: ${err.message}`;
-      } finally {
-        trendsGenerateButton.disabled = false;
-        trendsGenerateButton.textContent = "Generate Trends";
-      }
-    }
-
-    trendsGenerateButton.addEventListener("click", generateTrends);
-    btnNavTrends.addEventListener("click", () => switchView("trends"));
 
     // Authentication State Management
     db.auth.onAuthStateChange(async (event, session) => {
@@ -1666,7 +1331,7 @@
         }
 
         currentProfile = profile;
-        navUserBadge.replaceChildren(renderRoleBadge(profile.username, profile.role));
+        navUserBadge.innerHTML = renderRoleBadge(profile.username, profile.role);
 
         // Control Panel Visibility based on App Roles
         btnNavMod.style.display = (profile.role === "moderator" || profile.role === "app_admin") ? "inline-flex" : "none";
@@ -1772,14 +1437,11 @@
       }
     });
 
-    // Expenses Logic
+    // Expenses Logic & Post Deletion Warning
     async function loadExpenses() {
-      expensesTbody.replaceChildren(
-        el("tr", {},
-          el("td", { colspan: "6", style: { textAlign: "center", color: "var(--text-muted)" } },
-            "Loading transactions..."))
-      );
+      expensesTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Loading transactions...</td></tr>';
       try {
+        // Removed the nested join (family_groups(name)) to prevent 400 error
         let query = db.from("expenses").select("*").order("date", { ascending: false });
         if (expenseViewFilter.value === "personal") {
           query = query.eq("user_id", currentUser.id).is("family_id", null);
@@ -1797,25 +1459,17 @@
     expenseViewFilter.addEventListener("change", loadExpenses);
 
     function renderExpensesTable(expenses) {
-      expensesTbody.replaceChildren();
+      expensesTbody.innerHTML = "";
+      let totalUSD = 0;
+      let canConvertAll = Boolean(exchangeRates);
 
       if (expenses.length === 0) {
-        expensesTbody.appendChild(
-          el("tr", {},
-            el("td", { colspan: "6", style: { textAlign: "center", color: "var(--text-muted)" } },
-              "No entries found."))
-        );
+        expensesTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No entries found.</td></tr>';
         totalSpendingEl.textContent = formatCurrency(0, "USD");
         return;
       }
 
-      let totalUSD = 0;
-      // Fix: don't pre-fail when rates are missing — same-currency items
-      // convert without rates. Only flip this to false if a real cross-
-      // currency conversion actually fails inside the loop.
-      let canConvertAll = true;
-
-      for (const item of expenses) {
+      expenses.forEach(item => {
         const amountNum = parseFloat(item.amount) || 0;
         const itemCurrency = (item.currency || "USD").toUpperCase();
         const amountUSD = convertCurrency(amountNum, itemCurrency, "USD");
@@ -1828,50 +1482,26 @@
           groupName = grp ? grp.name : "Family";
         }
 
-        const actionsTd = el("td", {});
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.date}</td>
+          <td>${item.title} ${item.is_flagged ? '<span style="color:var(--danger); font-size:0.75rem;">[FLAGGED]</span>' : ''}</td>
+          <td>${item.category}</td>
+          <td>${groupName}</td>
+          <td style="font-weight:600;">${formatCurrency(amountNum, itemCurrency)}</td>
+          <td>
+            <button class="btn btn-danger btn-sm">Delete</button>
+          </td>
+        `;
 
-        if (item.receipt_path) {
-          actionsTd.appendChild(el("button", {
-            className: "btn btn-secondary btn-sm",
-            onClick: async () => {
-              try {
-                const { data, error } = await db.storage
-                  .from("receipts").createSignedUrl(item.receipt_path, 60);
-                if (error) throw error;
-                window.open(data.signedUrl, "_blank", "noopener,noreferrer");
-              } catch (err) {
-                showAlert("Could not open receipt: " + err.message);
-              }
-            }
-          }, "View Receipt"));
-          actionsTd.appendChild(document.createTextNode(" "));
-        }
+        tr.querySelector(".btn-danger").addEventListener("click", () => {
+          askConfirmation("Delete Expense Entry?", "Are you sure you want to delete this expense post entry? This action cannot be undone.", async () => {
+            await deleteExpense(item.id, item.receipt_path);
+          });
+        });
 
-        actionsTd.appendChild(el("button", {
-          className: "btn btn-danger btn-sm",
-          onClick: () => askConfirmation(
-            "Delete Expense Entry?",
-            "Are you sure you want to delete this expense post entry? This action cannot be undone.",
-            async () => { await deleteExpense(item.id, item.receipt_path); }
-          )
-        }, "Delete"));
-
-        const titleTd = el("td", {}, item.title || "");
-        if (item.is_flagged) {
-          titleTd.appendChild(el("span", {
-            style: { color: "var(--danger)", fontSize: "0.75rem" }
-          }, " [FLAGGED]"));
-        }
-
-        expensesTbody.appendChild(el("tr", {},
-          el("td", {}, item.date || ""),
-          titleTd,
-          el("td", {}, item.category || ""),
-          el("td", {}, groupName),
-          el("td", { style: { fontWeight: "600" } }, formatCurrency(amountNum, itemCurrency)),
-          actionsTd
-        ));
-      }
+        expensesTbody.appendChild(tr);
+      });
 
       totalSpendingEl.textContent = canConvertAll
         ? `${formatCurrency(totalUSD, "USD")} (USD equivalent)`
@@ -1902,44 +1532,8 @@
       const category = expenseCategory.value;
       const date = expenseDate.value;
       const family_id = expenseFamilySelect.value || null;
-      const currency = expenseCurrencySelect.value || currentProfile?.default_currency || "USD";
-      const file = expenseReceipt.files?.[0] || null;
-
-      let uploadedPath = null;
 
       try {
-        if (file) {
-          const MAX_BYTES = 5 * 1024 * 1024;
-          if (file.size > MAX_BYTES) {
-            throw new Error("Receipt file is too large (max 5 MB).");
-          }
-          const ext = (file.name.split(".").pop() || "").toLowerCase();
-          // Strict validation: extension must be in the allowlist AND, if the
-          // browser provides a MIME type, it must match what that extension
-          // is expected to be. A file whose MIME and extension disagree is
-          // rejected — not accepted because "one of them is allowed".
-          const allowedTypes = {
-            jpg: "image/jpeg",
-            jpeg: "image/jpeg",
-            png: "image/png",
-            pdf: "application/pdf"
-          };
-          const expectedMime = allowedTypes[ext];
-          if (!expectedMime) {
-            throw new Error("Receipt must be a JPEG, PNG, or PDF file.");
-          }
-          if (file.type && file.type !== expectedMime) {
-            throw new Error("Receipt file type does not match its extension.");
-          }
-
-          const path = `${currentUser.id}/${crypto.randomUUID()}.${ext}`;
-          const { error: upErr } = await db.storage
-            .from("receipts")
-            .upload(path, file, { contentType: file.type || expectedMime, upsert: false });
-          if (upErr) throw upErr;
-          uploadedPath = path;
-        }
-
         const { error } = await db.from("expenses").insert({
           user_id: currentUser.id,
           family_id,
@@ -1947,17 +1541,10 @@
           amount,
           category,
           date,
-          currency,
-          receipt_path: uploadedPath
+          currency: expenseCurrencySelect.value || currentProfile?.default_currency || "USD"
         });
 
-        if (error) {
-          if (uploadedPath) {
-            await db.storage.from("receipts").remove([uploadedPath]).catch(() => {});
-          }
-          throw error;
-        }
-
+        if (error) throw error;
         expenseForm.reset();
         expenseDate.value = new Date().toISOString().split("T")[0];
         expenseCurrencySelect.value = currentProfile?.default_currency || "USD";
@@ -1971,6 +1558,7 @@
     // Multiple Family Groups Logic
     async function loadUserFamilyGroups() {
       try {
+        // 1. Fetch flat memberships
         const { data: memberships, error } = await db
           .from("family_members")
           .select("family_id, role")
@@ -1978,6 +1566,7 @@
 
         if (error) throw error;
 
+        // 2. Loop and fetch group names to avoid API cache 400 error
         userFamilyGroups = [];
         for (const m of (memberships || [])) {
           const { data: grp } = await db.from("family_groups").select("name").eq("id", m.family_id).single();
@@ -2012,7 +1601,7 @@
       if (!name) return;
 
       try {
-        const { error } = await db.rpc("create_family_group", { group_name: name });
+        const { data: newGroupId, error } = await db.rpc("create_family_group", { group_name: name });
         if (error) throw error;
 
         familyNameInput.value = "";
@@ -2027,137 +1616,104 @@
       const container = document.getElementById("pending-invites-container");
       try {
         const { data: invites } = await db.from("family_invites").select("*").eq("invited_user_id", currentUser.id);
-        if (!invites || invites.length === 0) {
-          container.replaceChildren(
-            el("p", { style: { color: "var(--text-muted)" } }, "No pending invites.")
-          );
-          return;
-        }
-        container.replaceChildren();
-
+        if (!invites || invites.length === 0) { container.innerHTML = "<p style='color:var(--text-muted);'>No pending invites.</p>"; return; }
+        container.innerHTML = "";
         for (const inv of invites) {
           const { data: grp } = await db.from("family_groups").select("name").eq("id", inv.family_id).single();
+          const div = document.createElement("div");
+          div.style = "display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid var(--border);";
+          div.innerHTML = `<span>Invited to <strong>${grp ? grp.name : 'Family Group'}</strong></span><div><button class="btn btn-sm accept-btn">Accept</button> <button class="btn btn-secondary btn-sm reject-btn">Decline</button></div>`;
 
-          const acceptBtn = el("button", {
-            className: "btn btn-sm",
-            onClick: async () => {
-              const { error } = await db.rpc("accept_family_invite", { invite_id: inv.id });
-              if (error) { showAlert("Failed to accept invite: " + error.message); return; }
-              showAlert("Joined group!", "success");
+          div.querySelector(".accept-btn").onclick = async () => {
+              await db.rpc("accept_family_invite", { invite_id: inv.id });
+              showAlert("Joined group!", "success"); await loadFamilyView();
+          };
+          div.querySelector(".reject-btn").onclick = async () => {
+              await db.from("family_invites").delete().eq("id", inv.id);
               await loadFamilyView();
-            }
-          }, "Accept");
-
-          const declineBtn = el("button", {
-            className: "btn btn-secondary btn-sm",
-            onClick: async () => {
-              const { error } = await db.from("family_invites").delete().eq("id", inv.id);
-              if (error) { showAlert("Failed to decline invite: " + error.message); return; }
-              await loadFamilyView();
-            }
-          }, "Decline");
-
-          container.appendChild(el("div", {
-            style: {
-              display: "flex", justifyContent: "space-between", alignItems: "center",
-              padding: "10px", borderBottom: "1px solid var(--border)"
-            }
-          },
-            el("span", {}, "Invited to ", el("strong", {}, grp ? grp.name : "Family Group")),
-            el("div", {}, acceptBtn, " ", declineBtn)
-          ));
+          };
+          container.appendChild(div);
         }
-      } catch (err) {
-        container.replaceChildren(el("p", { style: { color: "red" } }, err.message));
-      }
+      } catch (err) { container.innerHTML = `<p style="color:red;">${err.message}</p>`; }
     }
 
     // Render family groups with member + shared expense lists
     async function renderFamilyGroupsList() {
-      familyGroupsContainer.replaceChildren();
+      familyGroupsContainer.innerHTML = "";
       if (userFamilyGroups.length === 0) {
-        familyGroupsContainer.appendChild(
-          el("p", { style: { color: "var(--text-muted)" } }, "No family groups joined yet.")
-        );
+        familyGroupsContainer.innerHTML = "<p style='color:var(--text-muted);'>No family groups joined yet.</p>";
         return;
       }
 
       for (const item of userFamilyGroups) {
         const isGroupAdmin = item.role === "group_admin";
 
-        const header = el("div", {
-          style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }
-        },
-          el("h3", {}, item.name, " ", el("span", { className: "badge badge-user" }, item.role)),
-          el("span", { style: { fontSize: "0.75rem", color: "var(--text-muted)" } },
-            `ID: ${item.family_id.slice(0, 8)}…`)
-        );
+        const div = document.createElement("div");
+        div.className = "card";
+        div.style.marginBottom = "12px";
 
-        const membersTable = el("div", { className: "table-responsive" },
-          el("table", {},
-            el("thead", {}, el("tr", {},
-              el("th", {}, "Username"), el("th", {}, "Role"), el("th", {}, "Joined"))),
-            el("tbody", { className: `members-tbody-${item.family_id}` },
-              el("tr", {}, el("td", {
-                colspan: "3", style: { textAlign: "center", color: "var(--text-muted)" }
-              }, "Loading...")))
-          )
-        );
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3>${item.name} <span class="badge badge-user">${item.role}</span></h3>
+            <span style="font-size:0.75rem; color:var(--text-muted);">ID: ${item.family_id.substring(0,8)}…</span>
+          </div>
 
-        const children = [
-          header,
-          el("h4", { style: { fontSize: "0.9rem", margin: "12px 0 6px" } }, "Members"),
-          membersTable
-        ];
+          <h4 style="font-size:0.9rem; margin:12px 0 6px;">Members</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Username</th><th>Role</th><th>Joined</th></tr>
+              </thead>
+              <tbody class="members-tbody-${item.family_id}">
+                <tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
 
+          ${isGroupAdmin ? `
+            <h4 style="font-size:0.9rem; margin:12px 0 6px;">Invite User by Username</h4>
+            <form class="invite-form" style="display:flex; gap:8px;">
+              <input type="text" class="invite-input" placeholder="username (no @)" required style="flex:1;" />
+              <button type="submit" class="btn btn-sm">Send Invite</button>
+            </form>
+          ` : ''}
+
+          <h4 style="font-size:0.9rem; margin:12px 0 6px;">Shared Family Expenses</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th>Logged By</th></tr>
+              </thead>
+              <tbody class="expenses-tbody-${item.family_id}">
+                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        // Wire invite form if present
         if (isGroupAdmin) {
-          const input = el("input", {
-            type: "text", className: "invite-input", placeholder: "username (no @)",
-            required: true, style: { flex: "1" }
-          });
-          const form = el("form", {
-            className: "invite-form", style: { display: "flex", gap: "8px" },
-            onSubmit: async (ev) => {
-              ev.preventDefault();
-              hideAlert();
-              const username = input.value.trim().toLowerCase();
-              if (!username) return;
-              try {
-                const { error } = await db.rpc("send_family_invite", { member_username: username });
-                if (error) throw error;
-                showAlert(`Invite sent to @${username}!`, "success");
-                input.value = "";
-              } catch (err) {
-                showAlert("Failed to invite: " + err.message);
-              }
+          const form = div.querySelector(".invite-form");
+          const input = div.querySelector(".invite-input");
+          form.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            hideAlert();
+            const username = input.value.trim().toLowerCase();
+            if (!username) return;
+            try {
+              const { error } = await db.rpc("send_family_invite", { member_username: username });
+              if (error) throw error;
+              showAlert(`Invite sent to @${username}!`, "success");
+              input.value = "";
+            } catch (err) {
+              showAlert("Failed to invite: " + err.message);
             }
-          }, input, el("button", { type: "submit", className: "btn btn-sm" }, "Send Invite"));
-
-          children.push(
-            el("h4", { style: { fontSize: "0.9rem", margin: "12px 0 6px" } }, "Invite User by Username"),
-            form
-          );
+          });
         }
 
-        children.push(
-          el("h4", { style: { fontSize: "0.9rem", margin: "12px 0 6px" } }, "Shared Family Expenses"),
-          el("div", { className: "table-responsive" },
-            el("table", {},
-              el("thead", {}, el("tr", {},
-                el("th", {}, "Date"), el("th", {}, "Title"), el("th", {}, "Category"),
-                el("th", {}, "Amount"), el("th", {}, "Logged By"))),
-              el("tbody", { className: `expenses-tbody-${item.family_id}` },
-                el("tr", {}, el("td", {
-                  colspan: "5", style: { textAlign: "center", color: "var(--text-muted)" }
-                }, "Loading...")))
-            )
-          )
-        );
+        familyGroupsContainer.appendChild(div);
 
-        familyGroupsContainer.appendChild(
-          el("div", { className: "card", style: { marginBottom: "12px" } }, ...children)
-        );
-
+        // Load members + shared expenses for this group
         await renderGroupMembers(item.family_id);
         await renderGroupExpenses(item.family_id);
       }
@@ -2167,35 +1723,35 @@
       const tbody = familyGroupsContainer.querySelector(`.members-tbody-${groupId}`);
       if (!tbody) return;
 
+      // Fetch flatly to avoid API cache 400 error
       const { data, error } = await db
         .from("family_members")
         .select("user_id, role, created_at")
         .eq("family_id", groupId);
 
       if (error) {
-        tbody.replaceChildren(el("tr", {}, el("td", {
-          colspan: "3", style: { color: "var(--danger)" }
-        }, error.message)));
+        tbody.innerHTML = `<tr><td colspan="3" style="color:var(--danger);">${error.message}</td></tr>`;
         return;
       }
 
       if (!data || data.length === 0) {
-        tbody.replaceChildren(el("tr", {}, el("td", {
-          colspan: "3", style: { textAlign: "center", color: "var(--text-muted)" }
-        }, "No members.")));
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No members.</td></tr>';
         return;
       }
 
-      tbody.replaceChildren();
+      tbody.innerHTML = "";
       for (const m of data) {
+        // Fetch usernames manually
         const { data: pData } = await db.from("profiles").select("username").eq("id", m.user_id).single();
-        const username = pData?.username || "unknown";
+        const username = pData ? pData.username : "unknown";
 
-        tbody.appendChild(el("tr", {},
-          el("td", {}, `@${username}`),
-          el("td", {}, m.role),
-          el("td", {}, new Date(m.created_at).toLocaleDateString())
-        ));
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>@${username}</td>
+          <td>${m.role}</td>
+          <td>${new Date(m.created_at).toLocaleDateString()}</td>
+        `;
+        tbody.appendChild(tr);
       }
     }
 
@@ -2203,6 +1759,7 @@
       const tbody = familyGroupsContainer.querySelector(`.expenses-tbody-${groupId}`);
       if (!tbody) return;
 
+      // Fetch flatly to avoid API cache 400 error
       const { data, error } = await db
         .from("expenses")
         .select("*")
@@ -2210,39 +1767,36 @@
         .order("date", { ascending: false });
 
       if (error) {
-        tbody.replaceChildren(el("tr", {}, el("td", {
-          colspan: "5", style: { color: "var(--danger)" }
-        }, error.message)));
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);">${error.message}</td></tr>`;
         return;
       }
 
       if (!data || data.length === 0) {
-        tbody.replaceChildren(el("tr", {}, el("td", {
-          colspan: "5", style: { textAlign: "center", color: "var(--text-muted)" }
-        }, "No shared expenses yet.")));
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No shared expenses yet.</td></tr>';
         return;
       }
 
-      tbody.replaceChildren();
+      tbody.innerHTML = "";
       for (const item of data) {
+        // Fetch usernames manually
         const { data: pData } = await db.from("profiles").select("username").eq("id", item.user_id).single();
-        const username = pData?.username || "unknown";
+        const username = pData ? pData.username : "unknown";
 
-        tbody.appendChild(el("tr", {},
-          el("td", {}, item.date),
-          el("td", {}, item.title),
-          el("td", {}, item.category),
-          el("td", {}, formatCurrency(parseFloat(item.amount), item.currency || "USD")),
-          el("td", {}, `@${username}`)
-        ));
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.date}</td>
+          <td>${item.title}</td>
+          <td>${item.category}</td>
+          <td>${formatCurrency(parseFloat(item.amount), item.currency || "USD")}</td>
+          <td>@${username}</td>
+        `;
+        tbody.appendChild(tr);
       }
     }
 
     // Moderator Panel Logic
     async function loadModPanel() {
-      modTbody.replaceChildren(el("tr", {}, el("td", {
-        colspan: "5", style: { textAlign: "center" }
-      }, "Loading moderation queue...")));
+      modTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading moderation queue...</td></tr>';
       try {
         const { data: expenses, error } = await db.from("expenses").select("*").order("created_at", { ascending: false });
         if (error) throw error;
@@ -2253,55 +1807,47 @@
     }
 
     function renderModTable(expenses) {
-      modTbody.replaceChildren();
+      modTbody.innerHTML = "";
       if (expenses.length === 0) {
-        modTbody.appendChild(el("tr", {}, el("td", {
-          colspan: "5", style: { textAlign: "center" }
-        }, "No entries.")));
+        modTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No entries.</td></tr>';
         return;
       }
 
-      for (const item of expenses) {
-        const flagBtn = el("button", {
-          className: "btn btn-secondary btn-sm",
-          onClick: async () => {
-            try {
-              const { error } = await db.from("expenses").update({ is_flagged: !item.is_flagged }).eq("id", item.id);
-              if (error) throw error;
-              await loadModPanel();
-            } catch (err) { showAlert(err.message); }
-          }
-        }, item.is_flagged ? "Unflag" : "Flag");
-
-        const removeBtn = el("button", {
-          className: "btn btn-danger btn-sm",
-          onClick: () => askConfirmation(
-            "Remove Post?",
-            "Moderator: Are you sure you want to permanently delete this expense entry?",
-            async () => {
-              await deleteExpense(item.id, item.receipt_path);
-              await loadModPanel();
-            }
-          )
-        }, "Remove");
-
-        modTbody.appendChild(el("tr", {},
-          el("td", {}, `${item.user_id.slice(0, 8)}...`),
-          el("td", {}, item.title),
-          el("td", {}, formatCurrency(parseFloat(item.amount), item.currency || "USD")),
-          el("td", {}, item.is_flagged
-            ? el("strong", { style: { color: "var(--danger)" } }, "Yes")
-            : "No"),
-          el("td", {}, flagBtn, " ", removeBtn)
-        ));
-      }
+      expenses.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.user_id.substring(0, 8)}...</td>
+          <td>${item.title}</td>
+          <td>${formatCurrency(parseFloat(item.amount), item.currency || "USD")}</td>
+          <td>${item.is_flagged ? '<strong style="color:var(--danger)">Yes</strong>' : 'No'}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="toggleFlagExpense('${item.id}', ${!item.is_flagged})">${item.is_flagged ? 'Unflag' : 'Flag'}</button>
+            <button class="btn btn-danger btn-sm" onclick="confirmModDelete('${item.id}', '${item.receipt_path || ''}')">Remove</button>
+          </td>
+        `;
+        modTbody.appendChild(tr);
+      });
     }
 
-    // Admin Panel Logic
+    window.toggleFlagExpense = async function(id, flagStatus) {
+      try {
+        await db.from("expenses").update({ is_flagged: flagStatus }).eq("id", id);
+        await loadModPanel();
+      } catch (err) {
+        showAlert(err.message);
+      }
+    };
+
+    window.confirmModDelete = function(id, receiptPath) {
+      askConfirmation("Remove Post?", "Moderator: Are you sure you want to permanently delete this expense entry?", async () => {
+        await deleteExpense(id, receiptPath);
+        await loadModPanel();
+      });
+    };
+
+    // Admin Panel Logic (Manage Roles, Add Moderators, Delete Users)
     async function loadAdminPanel() {
-      adminTbody.replaceChildren(el("tr", {}, el("td", {
-        colspan: "5", style: { textAlign: "center" }
-      }, "Loading directory...")));
+      adminTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading directory...</td></tr>';
       try {
         const { data: profiles, error } = await db.from("profiles").select("*").order("updated_at", { ascending: false });
         if (error) throw error;
@@ -2312,130 +1858,109 @@
     }
 
     function renderAdminTable(profiles) {
-      adminTbody.replaceChildren();
-      for (const p of profiles) {
-        const roleBadge = el("span", {
-          className: `badge ${p.role === "app_admin" ? "badge-admin"
-            : p.role === "moderator" ? "badge-mod" : "badge-user"}`
-        }, p.role);
-
-        let assignCell;
-        if (p.role === "app_admin") {
-          assignCell = el("td", {}, el("span", { className: "badge badge-admin" }, "Protected App Admin"));
-        } else {
-          const select = el("select", { style: { padding: "4px", fontSize: "0.75rem", width: "auto" } },
-            el("option", { value: "user", selected: p.role === "user" }, "User"),
-            el("option", { value: "moderator", selected: p.role === "moderator" }, "Moderator")
-          );
-          select.addEventListener("change", () => {
-            const newRole = select.value;
-            askConfirmation("Change Role?", `Change the role of @${p.username} to "${newRole}"?`, async () => {
-              try {
-                const { error } = await db.from("profiles").update({ role: newRole }).eq("id", p.id);
-                if (error) throw error;
-                showAlert("Role updated successfully.", "success");
-                await loadAdminPanel();
-              } catch (err) {
-                showAlert("Failed to update role: " + err.message);
-              }
-            });
-          });
-          assignCell = el("td", {}, select);
-        }
-
-        adminTbody.appendChild(el("tr", { "data-user-id": p.id },
-          el("td", {}, `${p.id.slice(0, 8)}...`),
-          el("td", {}, `@${p.username}`),
-          el("td", {}, roleBadge),
-          assignCell,
-          el("td", {}, el("button", {
-            className: "btn btn-danger btn-sm",
-            onClick: () => window.confirmDeleteUserAccount(p.id, p.username)
-          }, "Delete User"))
-        ));
-      }
+      adminTbody.innerHTML = "";
+      profiles.forEach(p => {
+        const tr = document.createElement("tr");
+        // Tag the row with the user's UUID so we can target it for removal
+        tr.setAttribute("data-user-id", p.id);
+        tr.innerHTML = `
+          <td>${p.id.substring(0, 8)}...</td>
+          <td>@${p.username}</td>
+          <td><span class="badge ${p.role === 'app_admin' ? 'badge-admin' : p.role === 'moderator' ? 'badge-mod' : 'badge-user'}">${p.role}</span></td>
+          <td>
+            ${p.role === 'app_admin'
+              ? '<span class="badge badge-admin">Protected App Admin</span>'
+              : `
+                <select onchange="changeUserRole('${p.id}', this.value)" style="padding:4px; font-size:0.75rem; width:auto;">
+                  <option value="user" ${p.role === 'user' ? 'selected' : ''}>User</option>
+                  <option value="moderator" ${p.role === 'moderator' ? 'selected' : ''}>Moderator</option>
+                </select>
+              `
+            }
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="confirmDeleteUserAccount('${p.id}', '${p.username}')">Delete User</button>
+          </td>
+        `;
+        adminTbody.appendChild(tr);
+      });
     }
 
-    // Admin delete — delegates to the security-definer RPC. The RPC is the
-    // authority for permission checks and for cascading removal of the target
-    // user's profile row, auth.users row, expenses, and (ideally) receipt
-    // files. The client cannot safely delete another user's Storage objects
-    // under owner-only policies, so receipt cleanup MUST happen server-side.
-    window.confirmDeleteUserAccount = function (userId, username) {
-      askConfirmation(
-        "DELETE USER ACCOUNT?",
-        `PERMANENTLY delete @${username}? All of their expenses, family memberships, ` +
-        `profile data, and receipt files will be removed by the server. This cannot be undone.`,
-        async () => {
-          try {
-            const { error } = await db.rpc("admin_delete_user", { target_id: userId });
-            if (error) throw error;
-            showAlert(`User @${username} was deleted.`, "success");
-            await loadAdminPanel();
-          } catch (err) {
-            showAlert("Failed to delete user: " + err.message);
-            await loadAdminPanel();
-          }
+    window.changeUserRole = function(userId, newRole) {
+      askConfirmation("Change Role?", `Change the role of user to "${newRole}"?`, async () => {
+        try {
+          const { error } = await db.from("profiles").update({ role: newRole }).eq("id", userId);
+          if (error) throw error;
+          showAlert("Role updated successfully.", "success");
+          await loadAdminPanel();
+        } catch (err) {
+          showAlert("Failed to update role: " + err.message);
         }
-      );
+      });
     };
 
-    // User Self Account Deletion — best-effort receipt cleanup from the client
-    // (we still have a session), then the security-definer RPC to atomically
-    // remove the profile row and auth.users row.
-    btnUserDeleteSelfData.addEventListener("click", async () => {
-      // Pre-count receipt files so the confirmation dialog is honest about
-      // what will be removed from Storage in addition to the account row.
-      let receiptPaths = [];
-      try {
-        const { data } = await db.from("expenses")
-          .select("receipt_path")
-          .eq("user_id", currentUser.id)
-          .not("receipt_path", "is", null);
-        receiptPaths = (data || []).map(e => e.receipt_path).filter(Boolean);
-      } catch (e) {
-        console.warn("Could not list receipts before deletion:", e);
-      }
+    // Admin delete: verifies the row was actually removed (RLS-safe), then
+    // fades the row out of the DOM. The SQL trigger `handle_profile_auth_cleanup`
+    // also removes the underlying auth.users row, so the user truly disappears.
+    window.confirmDeleteUserAccount = function(userId, username) {
+      askConfirmation("DELETE USER ACCOUNT?", `PERMANENTLY delete account @${username}? All expenses and profile data will be removed!`, async () => {
+        try {
+          const row = adminTbody.querySelector(`tr[data-user-id="${userId}"]`);
 
-      const receiptNote = receiptPaths.length > 0
-        ? `\n\n${receiptPaths.length} receipt file${receiptPaths.length === 1 ? "" : "s"} will also be removed from Storage.`
-        : "";
+          const { data: deletedRows, error } = await db
+            .from("profiles")
+            .delete()
+            .eq("id", userId)
+            .select();
 
+          if (error) throw error;
+          if (!deletedRows || deletedRows.length === 0) {
+            throw new Error("Delete was blocked by the database (are you trying to delete the last app admin?).");
+          }
+
+          if (row) {
+            row.style.transition = "opacity 0.25s ease";
+            row.style.opacity = "0";
+            setTimeout(() => row.remove(), 250);
+          }
+
+          showAlert(`User @${username} was deleted.`, "success");
+          await loadAdminPanel();
+        } catch (err) {
+          showAlert("Failed to delete user: " + err.message);
+          await loadAdminPanel();
+        }
+      });
+    };
+
+    // User Self Account Deletion Warning
+    // Verified with .select() (RLS-safe). The DB trigger also removes
+    // auth.users + cascades expenses, so this is a permanent wipe.
+    btnUserDeleteSelfData.addEventListener("click", () => {
       askConfirmation(
         "DELETE YOUR ACCOUNT?",
-        "WARNING: Permanently delete your SpendWise account and ALL personal data? " +
-        "Your login credentials will also be removed — you will not be able to sign in again. " +
-        "This action cannot be reversed." + receiptNote,
+        "WARNING: Permanently delete your SpendWise account and ALL personal data? The database will also remove your login credentials — you will not be able to sign in again. This action cannot be reversed.",
         async () => {
           try {
-            // 1. Best-effort receipt cleanup while the session is still valid.
-            //    NOTE: If this succeeds but the RPC below fails, the user's
-            //    account will still exist but their receipt files will be gone.
-            //    The catch block surfaces that to the user.
-            if (receiptPaths.length > 0) {
-              const { error: rmErr } = await db.storage
-                .from("receipts").remove(receiptPaths);
-              if (rmErr) console.warn("Some receipt files could not be removed:", rmErr);
+            const { data: deletedRows, error } = await db
+              .from("profiles")
+              .delete()
+              .eq("id", currentUser.id)
+              .select();
+
+            if (error) throw error;
+            if (!deletedRows || deletedRows.length === 0) {
+              throw new Error("Deletion was blocked (you may be the last remaining app admin — promote another admin first).");
             }
 
-            // 2. Delete the account via the security-definer RPC.
-            //    The RPC is expected to atomically remove the profile row and
-            //    the auth.users row (and, ideally, any remaining storage
-            //    objects).
-            const { error } = await db.rpc("delete_my_account");
-            if (error) throw error;
-
-            // 3. Best-effort sign-out (session is invalid once auth.users row
-            //    is gone).
+            // The auth.users row is already gone via the DB trigger. Clear the
+            // local session best-effort — signOut may 401 since the user no
+            // longer exists, but the local session will be wiped regardless.
             try { await db.auth.signOut(); } catch (_) { /* ignore */ }
 
             showAlert("Account deleted successfully.", "success");
           } catch (err) {
-            const suffix = receiptPaths.length > 0
-              ? " Note: your receipt files may already have been removed from Storage " +
-                "if cleanup ran before the account-deletion step failed."
-              : "";
-            showAlert("Failed to delete account: " + err.message + suffix);
+            showAlert("Failed to delete account: " + err.message);
           }
         }
       );
