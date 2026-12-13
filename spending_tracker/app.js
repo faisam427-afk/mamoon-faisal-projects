@@ -1489,4 +1489,251 @@ passwordForm.addEventListener("submit", async (e) => {
     showAlert("Password updated!", "success");
     document.getElementById("new-password").value = "";
   }
+
+// ============================================
+// SPENDWISE AI INSIGHTS
+// Uses the authenticated user's Supabase session.
+// The spendwise-ai Edge Function enforces RLS.
+// ============================================
+
+let aiInsightsLoading = false;
+
+function buildAIInsightsUI() {
+  if (
+    btnNavSettings &&
+    btnNavSettings.parentElement &&
+    !document.getElementById("btn-nav-ai-insights")
+  ) {
+    const aiNavButton = document.createElement("button");
+    aiNavButton.type = "button";
+    aiNavButton.id = "btn-nav-ai-insights";
+    aiNavButton.className = btnNavSettings.className || "btn";
+    aiNavButton.textContent = "✨ AI Insights";
+
+    aiNavButton.addEventListener("click", async () => {
+      switchView("aiInsights");
+      await loadAIInsights();
+    });
+
+    btnNavSettings.parentElement.insertBefore(
+      aiNavButton,
+      btnNavSettings
+    );
+  }
+
+  if (!document.getElementById("ai-insights-view")) {
+    const view = document.createElement("section");
+    view.id = "ai-insights-view";
+    view.className = "view";
+
+    view.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2>✨ SpendWise AI Insights</h2>
+            <p style="color:var(--text-muted);margin-top:6px;">
+              Understand your spending patterns with AI-powered analysis.
+            </p>
+          </div>
+
+          <button type="button"
+                  id="btn-generate-ai-insights"
+                  class="btn">
+            Generate Insights
+          </button>
+        </div>
+
+        <p id="ai-insights-status"
+           role="status"
+           aria-live="polite"
+           style="color:var(--text-muted);margin:16px 0;">
+          Select Generate Insights to analyse your expenses.
+        </p>
+
+        <div id="ai-insights-results"></div>
+      </div>
+    `;
+
+    const appContainer =
+      document.querySelector("main") ||
+      document.querySelector("#app") ||
+      document.body;
+
+    appContainer.appendChild(view);
+
+    document.getElementById("btn-generate-ai-insights")
+      .addEventListener("click", loadAIInsights);
+  }
+
+  views.aiInsights =
+    document.getElementById("ai-insights-view");
+}
+
+function appendAIInsightSection(container, headingText, content) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.marginTop = "14px";
+
+  const heading = document.createElement("h3");
+  heading.textContent = headingText;
+  card.appendChild(heading);
+
+  if (Array.isArray(content)) {
+    if (content.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No observations available yet.";
+      empty.style.color = "var(--text-muted)";
+      card.appendChild(empty);
+    } else {
+      const list = document.createElement("ul");
+      list.style.paddingLeft = "22px";
+
+      content.forEach(item => {
+        const listItem = document.createElement("li");
+        listItem.textContent = String(item);
+        listItem.style.marginBottom = "8px";
+        list.appendChild(listItem);
+      });
+
+      card.appendChild(list);
+    }
+  } else {
+    const paragraph = document.createElement("p");
+    paragraph.textContent =
+      String(content || "No overview available.");
+    card.appendChild(paragraph);
+  }
+
+  container.appendChild(card);
+}
+
+async function loadAIInsights() {
+  if (!currentUser) {
+    showAlert("Please sign in to use AI Insights.");
+    return;
+  }
+
+  if (aiInsightsLoading) return;
+
+  const status =
+    document.getElementById("ai-insights-status");
+
+  const results =
+    document.getElementById("ai-insights-results");
+
+  const button =
+    document.getElementById("btn-generate-ai-insights");
+
+  if (!status || !results || !button) return;
+
+  aiInsightsLoading = true;
+
+  button.disabled = true;
+  button.textContent = "Analysing...";
+
+  status.textContent =
+    "Analysing your authorised expense records...";
+
+  results.replaceChildren();
+
+  try {
+    const { data, error } =
+      await supabase.functions.invoke("spendwise-ai", {
+        body: {
+          action: "insights"
+        }
+      });
+
+    if (error) throw error;
+
+    if (!data || data.success !== true) {
+      throw new Error(
+        data?.error || "The AI Insights request failed."
+      );
+    }
+
+    if (!data.hasExpenses) {
+      status.textContent =
+        data.message ||
+        "Add expenses before generating insights.";
+
+      return;
+    }
+
+    const insights = data.insights;
+
+    if (!insights || typeof insights !== "object") {
+      throw new Error(
+        "The AI returned an incomplete insights response."
+      );
+    }
+
+    const count =
+      Number(data.transactionsAnalysed) || 0;
+
+    status.textContent =
+      `Analysis complete. ${count} expense records analysed.`;
+
+    appendAIInsightSection(
+      results,
+      "📊 Spending Overview",
+      insights.overview
+    );
+
+    appendAIInsightSection(
+      results,
+      "📁 Category Analysis",
+      insights.categoryInsights
+    );
+
+    appendAIInsightSection(
+      results,
+      "📈 Spending Trends",
+      insights.trends
+    );
+
+    appendAIInsightSection(
+      results,
+      "🔍 Notable Patterns",
+      insights.notablePatterns
+    );
+
+    appendAIInsightSection(
+      results,
+      "💡 Smart Recommendations",
+      insights.recommendations
+    );
+
+    const disclaimer = document.createElement("p");
+
+    disclaimer.textContent =
+      "AI-generated observations are informational and may not capture every detail of your finances. Check figures against your original records.";
+
+    disclaimer.style.cssText =
+      "font-size:0.85rem;color:var(--text-muted);margin-top:16px;";
+
+    results.appendChild(disclaimer);
+
+  } catch (err) {
+    console.error("SpendWise AI Insights error:", err);
+
+    status.textContent =
+      "Could not generate insights.";
+
+    showAlert(
+      "AI Insights error: " +
+      (err?.message || "Unknown error")
+    );
+
+  } finally {
+    aiInsightsLoading = false;
+
+    button.disabled = false;
+    button.textContent = "Refresh Insights";
+  }
+}
+
+// Initialise AI Insights
+buildAIInsightsUI();
+
 });
