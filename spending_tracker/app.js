@@ -1488,7 +1488,7 @@ passwordForm.addEventListener("submit", async (e) => {
   } else {
     showAlert("Password updated!", "success");
     document.getElementById("new-password").value = "";
-  }
+  }});
 
 // ============================================
 // SPENDWISE AI INSIGHTS
@@ -1735,5 +1735,3 @@ async function loadAIInsights() {
 
 // Initialise AI Insights
 buildAIInsightsUI();
-
-});
