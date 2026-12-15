@@ -132,6 +132,7 @@
     }
 
     .btn:hover { background-color: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background-color: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background-color: var(--border); }
     .btn-danger { background-color: var(--danger); color: white; }
@@ -257,6 +258,42 @@
     .receipt-link:hover { text-decoration: underline; }
 
     .hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* -------- AI Spending Trends -------- */
+    .trends-category-item { margin-bottom: 18px; }
+    .trends-category-item:last-child { margin-bottom: 0; }
+    .trends-category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-size: 0.875rem;
+    }
+    .trends-progress {
+      height: 10px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .trends-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+    #trends-total {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    #trends-insights {
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
 
     /* Modals */
     .modal-overlay {
@@ -391,6 +428,7 @@
         <button class="btn btn-secondary btn-sm" id="btn-nav-mod" style="display: none;">🛡️ Mod Panel</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-admin" style="display: none;">⚙️ Admin Panel</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-currency">💱 Currency Center</button>
+        <button class="btn btn-secondary btn-sm" id="btn-nav-trends"> 📈 Spending Trends</button>
         <button class="btn btn-secondary btn-sm" id="btn-nav-settings">👤 Settings</button>
         <button class="btn btn-secondary btn-sm" id="btn-sign-out">Sign Out</button>
       </div>
@@ -608,6 +646,72 @@
       </div>
     </section>
 
+    <!-- VIEW: SPENDING TRENDS -->
+<section id="trends-view" class="view-section">
+  <div class="card">
+    <h2 class="card-title">📈 AI Spending Trends</h2>
+
+    <p style="color: var(--text-muted); margin-bottom: 16px;">
+      Analyze your spending patterns and receive AI-generated observations.
+    </p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="trends-period">Analysis period</label>
+        <select id="trends-period">
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="trends-date">Select a date</label>
+        <input type="date" id="trends-date" required>
+      </div>
+    </div>
+
+    <button type="button" class="btn" id="btn-generate-trends">
+      Generate Trends
+    </button>
+
+    <p id="trends-status" class="hint" role="status" aria-live="polite"
+      style="margin-top: 12px;"></p>
+  </div>
+
+  <div id="trends-results" style="display: none;">
+    <div class="card">
+      <h3 class="card-title">Total Spending</h3>
+      <div class="total-amount" id="trends-total">—</div>
+      <p class="hint" id="trends-period-label"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Highest Spending Category</h3>
+      <h2 id="trends-top-category">—</h2>
+      <p class="hint" id="trends-top-category-detail"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Category Breakdown</h3>
+      <div id="trends-categories"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Previous Period Comparison</h3>
+      <h2 id="trends-comparison">—</h2>
+      <p class="hint" id="trends-comparison-detail"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">🤖 AI Observations</h3>
+      <div id="trends-insights"></div>
+      <p class="hint" style="margin-top: 16px;">
+        AI-generated observations are informational and may contain errors.
+      </p>
+    </div>
+  </div>
+</section>
+
     <!-- VIEW 5: FAMILY GROUPS -->
     <section id="family-view" class="view-section">
       <div class="card">
@@ -777,7 +881,7 @@
     <div class="modal modal-lg">
       <div class="modal-header" id="modal-privacy-title">SpendWise Privacy Policy</div>
       <div class="modal-body privacy-body">
-        <p class="privacy-updated">Last Updated: November 15, 2026</p>
+        <p class="privacy-updated">Last Updated: December 15, 2026</p>
 
         <h3>1. Agreement to This Policy</h3>
         <p>
@@ -819,7 +923,27 @@
           administrators, or moderators to see.
         </p>
 
-        <h3>5. Information We Do Not Collect or Store</h3>
+        <h3>5. AI Features and Spending Trends</h3>
+        <p>
+          SpendWise's Spending Trends feature uses Google's Gemini AI service to generate written
+          observations about your spending. To do this, SpendWise calculates totals from your
+          expenses (converted to a single common currency) and sends <strong>aggregated figures
+          only</strong> to Gemini: the period dates, the total amount spent, the number of
+          transactions, the category names with their totals and percentages, and the equivalent
+          totals for the previous comparison period.
+        </p>
+        <p>
+          SpendWise does <strong>not</strong> send your expense titles, merchant names, receipt
+          files, account identifiers, or any other free-text you may have entered to Google's
+          Gemini service. Only the categories chosen from the fixed drop-down list, their
+          aggregated amounts, and the period dates leave our systems.
+        </p>
+        <p>
+          AI-generated observations may be inaccurate and are provided for informational purposes
+          only. They are not financial advice.
+        </p>
+
+        <h3>6. Information We Do Not Collect or Store</h3>
         <p>SpendWise does not collect or store:</p>
         <ul>
           <li>Your physical location or GPS coordinates.</li>
@@ -833,28 +957,28 @@
           advertisers.
         </p>
 
-        <h3>6. Data Deletion</h3>
+        <h3>7. Data Deletion</h3>
         <p>You have the right to delete your content and account.</p>
         <p>
           <strong>Anything deleted from SpendWise is completely and permanently deleted.</strong>
           Deleted information is not retained, recovered, or kept in our records.
         </p>
 
-        <h3>7. Cookies and Login Sessions</h3>
+        <h3>8. Cookies and Login Sessions</h3>
         <p>
           SpendWise uses cookies and session information to maintain authentication and keep users
           logged in. These are necessary for the application to function properly.
         </p>
         <p>You may need to sign in again if you clear your cookies or end your session.</p>
 
-        <h3>8. Data Security</h3>
+        <h3>9. Data Security</h3>
         <p>
           We take the security of user information seriously. Password hashing, account authentication,
           and access controls are used to help protect user information and prevent unauthorized access.
         </p>
         <p>However, no online application can guarantee absolute security.</p>
 
-        <h3>9. Changes to This Privacy Policy</h3>
+        <h3>10. Changes to This Privacy Policy</h3>
         <p>
           SpendWise may update this Privacy Policy when application features or data practices change.
           Any updated policy will be made available within the application.
@@ -864,7 +988,7 @@
           updated policy.
         </p>
 
-        <h3>10. Contact</h3>
+        <h3>11. Contact</h3>
         <p>
           For questions, concerns, or requests regarding this Privacy Policy or your account
           information, please contact the SpendWise application administrators.
@@ -915,7 +1039,8 @@
       mod: document.getElementById("mod-view"),
       admin: document.getElementById("admin-view"),
       settings: document.getElementById("settings-view"),
-      currency: document.getElementById("currency-view")
+      currency: document.getElementById("currency-view"),
+      trends: document.getElementById("trends-view")
     };
 
     const btnNavDashboard = document.getElementById("btn-nav-dashboard");
@@ -923,8 +1048,15 @@
     const btnNavMod = document.getElementById("btn-nav-mod");
     const btnNavAdmin = document.getElementById("btn-nav-admin");
     const btnNavCurrency = document.getElementById("btn-nav-currency");
+    const btnNavTrends = document.getElementById("btn-nav-trends");
     const btnNavSettings = document.getElementById("btn-nav-settings");
     const btnSignOut = document.getElementById("btn-sign-out");
+
+    const btnTrendsGenerate = document.getElementById("btn-generate-trends");
+    const trendsPeriodSelect = document.getElementById("trends-period");
+    const trendsDateInput = document.getElementById("trends-date");
+    const trendsStatus = document.getElementById("trends-status");
+    const trendsResults = document.getElementById("trends-results");
 
     const authForm = document.getElementById("auth-form");
     const authTitle = document.getElementById("auth-title");
@@ -1296,8 +1428,169 @@
     btnNavMod.addEventListener("click", () => { switchView("mod"); loadModPanel(); });
     btnNavAdmin.addEventListener("click", () => { switchView("admin"); loadAdminPanel(); });
     btnNavCurrency.addEventListener("click", async () => { switchView("currency"); await loadCurrencyCenter(); });
+    btnNavTrends.addEventListener("click", () => { switchView("trends"); });
     btnNavSettings.addEventListener("click", () => switchView("settings"));
     btnSignOut.addEventListener("click", async () => { await db.auth.signOut(); });
+
+    // ============================================
+    // SPENDING TRENDS
+    // Calls the weekly-trends Edge Function. That function is expected to
+    // authenticate the caller, respect RLS, compute totals/conversions, and
+    // return { total, currency, period, top_category, categories, insights, comparison }.
+    // ============================================
+    function getLocalDateString(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+    trendsDateInput.value = getLocalDateString();
+
+    function renderTrends(data) {
+      const currency = (data.currency || "USD").toUpperCase();
+      const safeTotal = Number(data.total);
+
+      document.getElementById("trends-total").textContent =
+        Number.isFinite(safeTotal) ? formatCurrency(safeTotal, currency) : "—";
+      document.getElementById("trends-period-label").textContent = data.period || "";
+
+      const topCategory = data.top_category || {};
+      document.getElementById("trends-top-category").textContent =
+        topCategory.name || "No spending data";
+      document.getElementById("trends-top-category-detail").textContent = topCategory.name
+        ? `${formatCurrency(topCategory.amount, currency)} · ${Number(topCategory.percentage || 0).toFixed(1)}% of total spending`
+        : "No category data available for this period.";
+
+      // Category breakdown — build with DOM APIs so category names can't inject HTML.
+      const categoryContainer = document.getElementById("trends-categories");
+      categoryContainer.replaceChildren();
+      const categories = Array.isArray(data.categories) ? data.categories : [];
+
+      if (!categories.length) {
+        categoryContainer.textContent = "No expenses found for this period.";
+      } else {
+        categories.forEach(category => {
+          const name = String(category.name || category.category || "Other");
+          const amount = Number(category.total ?? category.amount) || 0;
+          const percentage = Math.max(0, Math.min(100, Number(category.percentage) || 0));
+
+          const item = document.createElement("div");
+          item.className = "trends-category-item";
+
+          const header = document.createElement("div");
+          header.className = "trends-category-header";
+          const label = document.createElement("strong");
+          label.textContent = name;
+          const value = document.createElement("span");
+          value.textContent = `${formatCurrency(amount, currency)} · ${percentage.toFixed(1)}%`;
+          header.appendChild(label);
+          header.appendChild(value);
+
+          const progress = document.createElement("div");
+          progress.className = "trends-progress";
+          const fill = document.createElement("div");
+          fill.className = "trends-progress-fill";
+          fill.style.width = `${percentage}%`;
+          progress.appendChild(fill);
+
+          item.appendChild(header);
+          item.appendChild(progress);
+          categoryContainer.appendChild(item);
+        });
+      }
+
+      // AI insights — textContent so injected strings can't become HTML.
+      const insights = Array.isArray(data.insights) ? data.insights : [];
+      document.getElementById("trends-insights").textContent = insights.length
+        ? insights.map((insight, index) => `${index + 1}. ${String(insight)}`).join("\n\n")
+        : "No AI observations were returned.";
+
+      // Comparison — treat null/undefined change_percentage as "not available".
+      // (Number(null) === 0 in JS, so we check explicitly.)
+      const comparison = data.comparison || {};
+      const rawChange = comparison.change_percentage;
+      const changeNum = rawChange === null || rawChange === undefined ? null : Number(rawChange);
+
+      document.getElementById("trends-comparison").textContent =
+        changeNum !== null && Number.isFinite(changeNum)
+          ? `${changeNum > 0 ? "+" : ""}${changeNum.toFixed(1)}%`
+          : "Not available";
+      document.getElementById("trends-comparison-detail").textContent =
+        comparison.description || "Previous period comparison is unavailable.";
+
+      trendsResults.style.display = "block";
+    }
+
+    async function generateTrends() {
+      if (!currentUser) {
+        trendsStatus.textContent = "Please sign in to view your spending trends.";
+        return;
+      }
+      if (!trendsDateInput.value) {
+        trendsStatus.textContent = "Please choose a date.";
+        return;
+      }
+
+      // The select uses "weekly"/"monthly" values; the Edge Function expects
+      // "week"/"month". Normalize before sending so the option values (and IDs)
+      // stay untouched.
+      const period = trendsPeriodSelect.value === "monthly" ? "month" : "week";
+
+      btnTrendsGenerate.disabled = true;
+      btnTrendsGenerate.textContent = "Analyzing...";
+      trendsStatus.textContent = "Calculating spending statistics and generating AI observations...";
+
+      try {
+        const { data, error } = await db.functions.invoke("weekly-trends", {
+          body: {
+            period,
+            selectedDate: trendsDateInput.value
+          }
+        });
+
+        if (error) {
+          let message = error.message || "The Trends request failed.";
+
+          // HTTP-level error (FunctionsHttpError): read the JSON body the
+          // function returned. It usually carries { error: "..." }.
+          if (error.context && typeof error.context.json === "function") {
+            try {
+              const details = await error.context.json();
+              if (details?.error) message = details.error;
+              else if (details?.message) message = details.message;
+            } catch (_) { /* keep original message */ }
+          }
+
+          // Network-level error (FunctionsFetchError): fetch threw before any
+          // response arrived. Almost always CORS preflight, or the function
+          // is not deployed.
+          if (!error.context && /failed to send a request|fetch/i.test(error.message || "")) {
+            message =
+              "Could not reach the weekly-trends Edge Function. " +
+              "Most likely causes: (1) the function is not deployed, or " +
+              "(2) the CORS preflight (OPTIONS) failed. " +
+              "Check Supabase dashboard → Edge Functions → weekly-trends.";
+          }
+
+          throw new Error(message);
+        }
+
+        if (!data || data.error) {
+          throw new Error(data?.error || "No Trends data was returned.");
+        }
+
+        renderTrends(data);
+        trendsStatus.textContent = "Spending trends generated successfully.";
+      } catch (err) {
+        trendsResults.style.display = "none";
+        trendsStatus.textContent = `Unable to generate trends: ${err.message}`;
+      } finally {
+        btnTrendsGenerate.disabled = false;
+        btnTrendsGenerate.textContent = "Generate Trends";
+      }
+    }
+
+    btnTrendsGenerate.addEventListener("click", generateTrends);
 
     // Authentication State Management
     db.auth.onAuthStateChange(async (event, session) => {
